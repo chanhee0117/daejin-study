@@ -1,0 +1,2101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>김인영 T 파이널 대비</title>
+    <style>
+        :root {
+            --bg-body: #f4f6f9;
+            --bg-card: #ffffff;
+            --bg-subtle: #f8fafc;
+            --text-main: #1e293b;
+            --text-sub: #475569;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --primary: #1e3a8a;
+            --primary-light: #eff6ff;
+            --primary-border: #bfdbfe;
+            --accent-blue: #2563eb;
+            --accent-blue-bg: #eff6ff;
+            --accent-red: #dc2626;
+            --accent-red-bg: #fef2f2;
+            --accent-green: #059669;
+            --accent-green-bg: #ecfdf5;
+            --accent-amber: #d97706;
+            --accent-amber-bg: #fffbeb;
+            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+            --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+            --radius-lg: 14px;
+            --radius-md: 10px;
+            --radius-sm: 6px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.65;
+            word-break: keep-all;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* 상단 고정 헤더 */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-top {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .site-title {
+            font-size: 1.12rem;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .site-badge {
+            font-size: 0.72rem;
+            font-weight: 700;
+            background: var(--primary-light);
+            color: var(--accent-blue);
+            padding: 3px 8px;
+            border-radius: 999px;
+            border: 1px solid var(--primary-border);
+        }
+
+        /* 암기 모드 토글 버튼 */
+        .memo-toggle-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: 1.5px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-main);
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+
+        .memo-toggle-btn:hover {
+            border-color: var(--accent-blue);
+        }
+
+        .memo-toggle-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+            box-shadow: 0 2px 8px rgba(30, 58, 138, 0.25);
+        }
+
+        .memo-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #94a3b8;
+        }
+
+        .memo-toggle-btn.active .memo-dot {
+            background: #34d399;
+            box-shadow: 0 0 6px #34d399;
+        }
+
+        /* 1-Depth 메인 탭 바 */
+        .nav-wrap {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 16px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .nav-wrap::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-list {
+            display: flex;
+            gap: 4px;
+            min-width: max-content;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            border-bottom: 3px solid transparent;
+            padding: 10px 14px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.15s ease;
+            white-space: nowrap;
+        }
+
+        .nav-btn:hover {
+            color: var(--text-main);
+            background: var(--bg-subtle);
+        }
+
+        .nav-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            font-weight: 800;
+        }
+
+        /* 메인 컨테이너 */
+        main {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 24px 20px 64px;
+        }
+
+        .tab-panel {
+            display: none;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 섹션 및 3단 시각 블록 */
+        .page-header {
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .page-title {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: -0.02em;
+        }
+
+        .page-meta {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            background: var(--bg-card);
+            padding: 4px 12px;
+            border-radius: 999px;
+            border: 1px solid var(--border-color);
+        }
+
+        .block-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+
+        .block-header {
+            padding: 14px 20px;
+            font-size: 0.98rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .block-header.blue {
+            background: linear-gradient(90deg, #eff6ff 0%, #f8fafc 100%);
+            color: #1e3a8a;
+            border-left: 5px solid #2563eb;
+        }
+
+        .block-header.indigo {
+            background: linear-gradient(90deg, #eef2ff 0%, #f8fafc 100%);
+            color: #312e81;
+            border-left: 5px solid #4f46e5;
+        }
+
+        .block-header.emerald {
+            background: linear-gradient(90deg, #ecfdf5 0%, #f8fafc 100%);
+            color: #065f46;
+            border-left: 5px solid #059669;
+        }
+
+        .block-header.amber {
+            background: linear-gradient(90deg, #fffbeb 0%, #f8fafc 100%);
+            color: #92400e;
+            border-left: 5px solid #d97706;
+        }
+
+        .block-header.slate {
+            background: linear-gradient(90deg, #f1f5f9 0%, #f8fafc 100%);
+            color: #0f172a;
+            border-left: 5px solid #334155;
+        }
+
+        .block-hint {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .block-body {
+            padding: 20px;
+        }
+
+        /* 비교표 스타일 */
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 11px 14px;
+            vertical-align: top;
+            text-align: left;
+        }
+
+        th {
+            background: #f1f5f9;
+            font-weight: 800;
+            color: #0f172a;
+            white-space: nowrap;
+        }
+
+        td.row-head {
+            background: #f8fafc;
+            font-weight: 700;
+            color: #1e293b;
+            width: 17%;
+            min-width: 120px;
+        }
+
+        /* 암기 모드 블러 효과 */
+        .memo-target {
+            transition: filter 0.18s ease, background-color 0.18s ease;
+            border-radius: 4px;
+            padding: 1px 4px;
+            background-color: rgba(37, 99, 235, 0.06);
+            font-weight: 600;
+            color: #1e3a8a;
+        }
+
+        body.memo-active .memo-target {
+            filter: blur(5.5px);
+            background-color: #dbeafe;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        body.memo-active .memo-target:hover {
+            filter: blur(3.5px);
+        }
+
+        body.memo-active .memo-target.revealed {
+            filter: none;
+            background-color: #fef08a;
+            color: #1e293b;
+        }
+
+        /* O vs X 2단 대비 카드 그리드 */
+        .ox-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        .ox-pair {
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            background: var(--bg-card);
+            overflow: hidden;
+        }
+
+        .ox-topic {
+            background: #f8fafc;
+            padding: 8px 14px;
+            font-size: 0.84rem;
+            font-weight: 800;
+            color: #0f172a;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .ox-topic-tag {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            background: #e2e8f0;
+            padding: 2px 7px;
+            border-radius: 4px;
+        }
+
+        .ox-cols {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        @media (max-width: 768px) {
+            .ox-cols {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .ox-box {
+            padding: 12px 14px;
+            font-size: 0.87rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .ox-box.o-box {
+            background: #f8fbff;
+            border-right: 1px solid var(--border-color);
+            border-left: 4px solid var(--accent-blue);
+        }
+
+        @media (max-width: 768px) {
+            .ox-box.o-box {
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+            }
+        }
+
+        .ox-box.x-box {
+            background: #fff9f9;
+            border-left: 4px solid var(--accent-red);
+        }
+
+        .ox-badge {
+            flex-shrink: 0;
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 900;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2px;
+        }
+
+        .ox-badge.o {
+            background: var(--accent-blue);
+            color: #ffffff;
+        }
+
+        .ox-badge.x {
+            background: var(--accent-red);
+            color: #ffffff;
+        }
+
+        /* 핵심 요약 박스 리스트 */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 14px;
+        }
+
+        .summary-item {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            font-size: 0.87rem;
+        }
+
+        .summary-item h4 {
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .summary-item ul {
+            padding-left: 16px;
+            color: var(--text-sub);
+        }
+
+        .summary-item li {
+            margin-bottom: 4px;
+        }
+
+        /* 실전 퀴즈 UI */
+        .quiz-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .quiz-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .qfilter-btn {
+            padding: 6px 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-sub);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .qfilter-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+
+        .qfilter-btn.wrong-tab {
+            color: var(--accent-red);
+            border-color: #fecaca;
+            background: #fef2f2;
+        }
+
+        .qfilter-btn.wrong-tab.active {
+            background: var(--accent-red);
+            color: #ffffff;
+            border-color: var(--accent-red);
+        }
+
+        .quiz-stats {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .stat-pill {
+            padding: 5px 10px;
+            border-radius: 8px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+        }
+
+        .quiz-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .quiz-meta-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .quiz-num-badge {
+            background: var(--primary);
+            color: #ffffff;
+            font-size: 0.78rem;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 6px;
+        }
+
+        .quiz-cat-text {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .quiz-question {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 14px;
+            line-height: 1.55;
+        }
+
+        .quiz-passage {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-left: 4px solid #475569;
+            border-radius: 8px;
+            padding: 14px 16px;
+            font-size: 0.88rem;
+            color: #1e293b;
+            white-space: pre-line;
+            margin-bottom: 16px;
+            line-height: 1.65;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .quiz-opt-btn {
+            width: 100%;
+            text-align: left;
+            padding: 12px 15px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border-color);
+            background: var(--bg-card);
+            font-size: 0.9rem;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.15s ease;
+            line-height: 1.55;
+        }
+
+        .quiz-opt-btn:hover:not(:disabled) {
+            border-color: var(--accent-blue);
+            background: #f8fbff;
+        }
+
+        .quiz-opt-btn.correct {
+            border-color: var(--accent-green);
+            background: var(--accent-green-bg);
+            color: #064e3b;
+            font-weight: 700;
+        }
+
+        .quiz-opt-btn.wrong {
+            border-color: var(--accent-red);
+            background: var(--accent-red-bg);
+            color: #7f1d1d;
+            font-weight: 700;
+        }
+
+        .quiz-opt-btn.dimmed {
+            opacity: 0.55;
+        }
+
+        .quiz-exp-box {
+            margin-top: 16px;
+            padding: 16px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            line-height: 1.65;
+            white-space: pre-line;
+        }
+
+        .quiz-exp-box.is-correct {
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            color: #065f46;
+        }
+
+        .quiz-exp-box.is-wrong {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #7f1d1d;
+        }
+
+        .quiz-nav-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 16px;
+        }
+
+        .qnav-btn {
+            padding: 9px 18px;
+            border-radius: 10px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-main);
+        }
+
+        .qnav-btn.primary {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+
+        .qnav-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        /* 서답형 훈련 */
+        .essay-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            margin-bottom: 18px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .essay-cond {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            color: #92400e;
+            font-size: 0.83rem;
+            font-weight: 600;
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin: 10px 0 12px;
+        }
+
+        .essay-input {
+            width: 100%;
+            min-height: 84px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border-color);
+            font-family: inherit;
+            font-size: 0.9rem;
+            resize: vertical;
+            margin-bottom: 10px;
+        }
+
+        .essay-input:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+        }
+
+        .essay-ans-box {
+            display: none;
+            margin-top: 12px;
+            padding: 16px;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 0.88rem;
+        }
+
+        .essay-ans-box.open {
+            display: block;
+        }
+
+        /* 직전 5분 체크리스트 */
+        .check-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .check-item:hover {
+            border-color: var(--accent-blue);
+            background: #f8fbff;
+        }
+
+        .check-item.done {
+            opacity: 0.55;
+            background: #f8fafc;
+        }
+
+        .check-item.done .check-title {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        .check-box {
+            width: 18px;
+            height: 18px;
+            margin-top: 3px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        .check-title {
+            font-size: 0.93rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 3px;
+        }
+
+        .check-desc {
+            font-size: 0.85rem;
+            color: var(--text-sub);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-top">
+        <div class="site-title">
+            <span>김인영 T 파이널 대비</span>
+            <span class="site-badge">암기·실전 마스터</span>
+        </div>
+        <button id="memoModeBtn" class="memo-toggle-btn" onclick="toggleMemoMode()">
+            <span class="memo-dot"></span>
+            <span id="memoModeLabel">암기 모드: 핵심 키워드 가리기 OFF</span>
+        </button>
+    </div>
+    <div class="nav-wrap">
+        <nav class="nav-list">
+            <button class="nav-btn active" data-target="tab-principle" onclick="openTab('tab-principle')">출제원리</button>
+            <button class="nav-btn" data-target="tab-fromm" onclick="openTab('tab-fromm')">① 무력감에 대하여</button>
+            <button class="nav-btn" data-target="tab-arch" onclick="openTab('tab-arch')">② 인문 건축 기행</button>
+            <button class="nav-btn" data-target="tab-suneung" onclick="openTab('tab-suneung')">③ 수특: 건축·르페브르</button>
+            <button class="nav-btn" data-target="tab-climate" onclick="openTab('tab-climate')">④ 기후로 보는 한국사</button>
+            <button class="nav-btn" data-target="tab-science" onclick="openTab('tab-science')">⑤ 과학하는 마음</button>
+            <button class="nav-btn" data-target="tab-quiz" onclick="openTab('tab-quiz')">실전 퀴즈 (22)</button>
+            <button class="nav-btn" data-target="tab-essay" onclick="openTab('tab-essay')">서답형 훈련 (8)</button>
+            <button class="nav-btn" data-target="tab-check" onclick="openTab('tab-check')">직전 5분 체크 (15)</button>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 0: 출제원리 (6대 함정 공식 + 최고난도 <보기> 3순위) -->
+    <!-- ===================================================================== -->
+    <section id="tab-principle" class="tab-panel active">
+        <div class="page-header">
+            <h1 class="page-title">중간고사 시험지 기반 6대 오답 제작 패턴</h1>
+            <span class="page-meta">‘항상’도 본문과 방향이 같으면 옳다. 프롬에서 분노 → 불안은 성립하지만 그 역은 보장되지 않는다. 앞절은 참, 뒷절('같은 이유로', '정당하다', '항상')에서 비트는 출제 공식</span>
+        </div>
+
+        <div class="block-card">
+            <div class="block-header blue">
+                <span>[블록 A] 중간고사 실제 문항 오답 패턴 → 기말고사 지문 적용 기준</span>
+                <span class="block-hint">암기 모드 ON 시 핵심 판별 기준 가려짐</span>
+            </div>
+            <div class="block-body table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>오답 유형</th>
+                            <th>중간고사 실제 출제 방식</th>
+                            <th>기말고사 지문 적용 판별 기준</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="row-head">① 개념·용어<br>잘못 붙이기<br><small>(중간 1번)</small></td>
+                            <td>'결과물은 똑똑해 보이지만 스스로 뒷받침하는 힘은 약해진 상태'에 본문의 다른 용어('인간의 구간')를 잘못 연결함.</td>
+                            <td>본문에 나오는 단어인가보다 <span class="memo-target">그 단어가 바로 이 현상을 가리키는 개념인가</span>를 확인.<br>• 프롬 1쪽 공격적 발언(<span class="memo-target">자기 말의 영향력 자각 부재</span>) ≠ 6쪽 <span class="memo-target">분노의 투영</span>.</td>
+                        </tr>
+                        <tr>
+                            <td class="row-head">② 인과 왜곡<br>결과는 맞고 이유 변경<br><small>(중간 4번)</small></td>
+                            <td>AI의 조언이 기억에 남지 않았다는 결과는 맞고, '상황에 알맞았다면 기억에 남았을 것'이라고 이유를 조작함.</td>
+                            <td>앞절이 맞아도 <span class="memo-target">'왜냐하면 / ~때문에' 뒤를 별도로 검증</span>.<br>• 1815년 쌀 보유량 감소 이유 = <span class="memo-target">1814년 기근 구제용 비축미 방출</span> (탐보라 폭발 ×).<br>• 5개 층 창문 조망 이유 = <span class="memo-target">2~6층 단일 로비 개방</span> (천창 설치 ×).</td>
+                        </tr>
+                        <tr>
+                            <td class="row-head">③ 시점·단계<br>의도·사후를 사전으로<br><small>(중간 5·7번)</small></td>
+                            <td>기술이 약속하는 미래를 이미 실현된 현재로 바꾸거나, 집필하며 뒤늦게 구성한 의미를 집필 전 확립된 정체성으로 앞당김.</td>
+                            <td><span class="memo-target">'가능하다 · 의도했다 · 나중에 깨달았다' ≠ '실현했다 · 처음부터 알았다'</span>.<br>• 정부세종청사 지붕 산책 <span class="memo-target">당초 구상(의도)</span> vs <span class="memo-target">보안상 극히 일부 개방(현실)</span>.<br>• 모욕 뒤 며칠 후 깨달은 부당성을 당시에도 알았다고 단정 불가.</td>
+                        </tr>
+                        <tr>
+                            <td class="row-head">④ 근거 동일시<br>공통 결론에 같은 이유<br><small>(중간 6번)</small></td>
+                            <td>두 글 모두 치료를 선택하지 않을 수 있다는 공통 결론을 이유로, 서로 다른 근거까지 같다고 묶어 오답 제작.</td>
+                            <td>결론·가치가 같아도 <span class="memo-target">구체적 공간 장치와 논리적 근거를 분리</span>.<br>• 호주(<span class="memo-target">잔디 지붕 위 산책</span>) vs 독일(<span class="memo-target">유리 돔에서 회의장 감시</span>).<br>• 정상과학(<span class="memo-target">기존 틀 내 새 지식</span>) vs 과학혁명(<span class="memo-target">패러다임 틀 교체</span>).</td>
+                        </tr>
+                        <tr>
+                            <td class="row-head">⑤ 조건 과장<br>고려 요소를 충분조건화<br><small>(중간 8·10번)</small></td>
+                            <td>언론의 공적 기능으로 구경 가능성을 지우거나, 후원 결과가 좋으면 수술을 미룬 결정도 정당화된다고 확장함.</td>
+                            <td>일부 효과나 고려 요소를 <span class="memo-target">전면적 허용 조건으로 과장하는 선지</span> 경계.<br>• '평균기온을 낮출 수 있으니 <span class="memo-target">지구 공학을 실행해도 된다</span>' (×).<br>• '투명한 유리를 썼으니 <span class="memo-target">무조건 민주적 공간이다</span>' (×).</td>
+                        </tr>
+                        <tr>
+                            <td class="row-head">⑥ 새 사례 분류<br>&lt;보기&gt; 적용 및 서답형<br><small>(중간 11·12·서답)</small></td>
+                            <td>낯선 인물에게 저자 관점으로 조언하게 하고, 서답형에서 공통 경고·두 대상 차이·한계와 태도를 조건으로 요구함.</td>
+                            <td>&lt;보기&gt; 인물의 <span class="memo-target">행동 목적이 핵심 과제 수행인지 회피인지</span> 판별.<br>• 서답형은 제시된 조건 키워드 간 <span class="memo-target">인과와 대조를 빠짐없이 연결</span>.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="block-card">
+            <div class="block-header indigo">
+                <span>[블록 B] 기말고사 고난도 &lt;보기&gt; 비교·적용 연습 순서</span>
+            </div>
+            <div class="block-body summary-grid">
+                <div class="summary-item">
+                    <h4>1순위. 「기후로 보는 한국사」 × 「과학하는 마음」</h4>
+                    <ul>
+                        <li><strong>공통점:</strong> 두 필자 모두 <span class="memo-target">과학지식의 불확실성</span>을 인정함.</li>
+                        <li><strong>차이점:</strong> 장하석은 감염병 상황에서 모든 답이 나올 때까지 <span class="memo-target">대처를 미룰 수 없다</span>고 보나, 박정재는 영향이 전 지구적이고 중단하기 어려운 <span class="memo-target">지구 공학의 실행을 엄격히 경계</span>함.</li>
+                        <li><strong>함정:</strong> "두 필자 모두 행동을 보류한다(×)" / "두 필자 모두 일단 시행하자고 본다(×)".</li>
+                    </ul>
+                </div>
+                <div class="summary-item">
+                    <h4>2순위. 「무력감에 대하여」 낯선 인물 판별</h4>
+                    <ul>
+                        <li><strong>판별 기준:</strong> '계획표를 수정한다'는 행동 자체로는 분류 불가.</li>
+                        <li><strong>진짜 활동성:</strong> 써 본 초고의 문제를 고치려고 계획을 수정할 때.</li>
+                        <li><strong>가짜 활동성:</strong> 초고를 쓰지 않기 위해 <span class="memo-target">계획만 계속 고쳐 쓰며 핵심 과제를 회피</span>할 때.</li>
+                    </ul>
+                </div>
+                <div class="summary-item">
+                    <h4>3순위. 「인문 건축 기행」 × 수특 르페브르 혼합 선지</h4>
+                    <ul>
+                        <li><strong>유현준 관점:</strong> 포스터가 시민에게 <span class="memo-target">의원보다 높은 위치와 시선</span>을 부여하도록 설계한 민주적 건축.</li>
+                        <li><strong>르페브르 관점:</strong> 시민이 일상적 실천을 통해 제도적 공간 질서를 <span class="memo-target">직접 변형·재구성하는 탈영토화</span>의 주체가 되었는가.</li>
+                        <li><strong>함정:</strong> 독일 돔에서 시민이 경사로를 이용한 사실만으로 시민의 탈영토화를 단정할 수 없음.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: ① 무력감에 대하여 (에리히 프롬) -->
+    <!-- ===================================================================== -->
+    <section id="tab-fromm" class="tab-panel">
+        <div class="page-header">
+            <h1 class="page-title">① 에리히 프롬, 「무력감에 대하여」 (자료집 1~6쪽)</h1>
+            <span class="page-meta">본질: 내가 행동해도 타인·상황·자신에게 영향을 미칠 수 없다는 주관적 확신</span>
+        </div>
+
+        <!-- 블록 A: 핵심 구조 비교표 -->
+        <div class="block-card">
+            <div class="block-header blue">
+                <span>[블록 A] 무력감 합리화 3유형 및 심리 기제 한눈에 보기</span>
+                <span class="block-hint">원문상 '억압'은 위로하는 합리화의 세 번째 형태</span>
+            </div>
+            <div class="block-body table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>구분</th>
+                            <th>당사자의 속마음 (한 문장)</th>
+                            <th>본문 · 학습지 핵심 사례</th>
+                            <th>선지 판별 기준 (함정 포인트)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="row-head">1. 무력감의 정당화</td>
+                            <td>"이런 사정이 있으니 내가 아무것도 못 하는 게 당연해."</td>
+                            <td>신체적 허약함, 과거 상처(정신분석 오해), <span class="memo-target">공무원 사례</span>(보고서 못 쓸 것 같음 → 해고·질병 상상 및 실제 상사 자극·가정불화 자초).</td>
+                            <td>외부 불행이 <span class="memo-target">실제로 일어나더라도</span> 그 상황을 핑계로 삼으면 합리화임. 불행 자초 행동의 유일 원인은 아님.</td>
+                        </tr>
+                        <tr>
+                            <td class="row-head">2-1. 위로: 기적에 대한 믿음</td>
+                            <td>"저 사건이나 사람이 내 삶을 단번에 바꿔 줄 거야."</td>
+                            <td>이사, 새 양복, <span class="memo-target">새 백지 한 장</span>, 의사·신·연인 등 외부 조건이 돌연한 변화를 일으킬 것이라 기대.</td>
+                            <td>변화를 바라는 마음 자체는 실제이나, <span class="memo-target">변화를 일으킬 결정적 힘을 외부에 둠</span>.</td>
+                        </tr>
+                        <tr>
+                            <td class="row-head">2-2. 위로: 마법적 제스처</td>
+                            <td>"내가 이 행동을 하면 바라던 일이 풀릴 거야."</td>
+                            <td>일 시작 전 <span class="memo-target">3에서 30까지 세기</span>, 동냥하기(기적에 대한 믿음의 특수한 형태).</td>
+                            <td>'아무 행동도 안 하는 것'이 아니라 <span class="memo-target">실제 행동을 하되 인과관계가 자기 생각 속에만 있음</span>.</td>
+                        </tr>
+                        <tr>
+                            <td class="row-head">2-3. 위로: 시간에 대한 믿음</td>
+                            <td>"시간이 지나면 해결될 테니 지금 결단하지 않아도 돼."</td>
+                            <td><span class="memo-target">7년간 걸작을 쓰겠다고 말하며 한 줄도 못 쓴 작가</span>, 40대 초반 각성, 민서의 "다음 주엔 의욕이 생기겠지".</td>
+                            <td>기적 믿음에서 '돌연성'이 빠짐. <span class="memo-target">시간의 경과에 지금 내려야 할 결단과 행동을 미룸</span>.</td>
+                        </tr>
+                        <tr>
+                            <td class="row-head">3-1. 억압: 분주함 (가짜 활동성)</td>
+                            <td>"이렇게 바쁘게 많은 일을 하는데 내가 무력할 리 없어."</td>
+                            <td>논문을 쓰려 <span class="memo-target">책 10여 권 대출 · 전문가 인터뷰 · 여행</span>, 민서의 계획표 작성 · 자료 수집 · 도구 구매.</td>
+                            <td>행동 자체의 유용성이 아니라 <span class="memo-target">핵심 과제(집필)를 지속적으로 대신하는가</span>가 판별 기준.</td>
+                        </tr>
+                        <tr>
+                            <td class="row-head">3-2. 억압: 통제 · 권력욕</td>
+                            <td>"내가 모든 것을 주도하고 지배해야 패배하지 않아."</td>
+                            <td>① <span class="memo-target">제한된 영역</span>: 가정 내 작은 권력으로 보상(일생 균형 유지 가능).<br>② <span class="memo-target">전 영역 주도</span>: 상사 존재·대화 미주도까지 패배로 해석 → 악순환.</td>
+                            <td>가정 내 지배가 사회적 무력감을 해소한 건 아님. 지배 성공 시 무조건 악순환이 아니라 <span class="memo-target">전 영역을 주도하려 할 때</span> 악순환.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 블록 B: O vs X 2단 대비 카드 -->
+        <div class="block-card">
+            <div class="block-header slate">
+                <span>[블록 B] 세부 지문 O vs X 함정 대비 카드 (자료집 1~6쪽 전체)</span>
+            </div>
+            <div class="block-body ox-grid">
+                <div class="ox-pair">
+                    <div class="ox-topic"><span>1. 명성 있는 학자 &amp; 공격적 발언 (1~2쪽)</span><span class="ox-topic-tag">개념 오용 함정</span></div>
+                    <div class="ox-cols">
+                        <div class="ox-box o-box"><span class="ox-badge o">O</span><div>학자는 실제 영향력이 큰데도 인용될 때마다 놀라며, 공격적 발언자는 <span class="memo-target">자기 말이 타인에게 상처를 줄 수 있다고 생각하지 못해</span> 놀란다.</div></div>
+                        <div class="ox-box x-box"><span class="ox-badge x">X</span><div>1쪽에서 당사자가 공격적인 말을 내뱉는 까닭은 무력감에서 비롯된 분노를 억압한 뒤 상대방에게 투영했기 때문이다.</div></div>
+                    </div>
+                </div>
+                <div class="ox-pair">
+                    <div class="ox-topic"><span>2. 사랑 욕구 · 과대망상과 무가치감의 공통점 (2쪽)</span><span class="ox-topic-tag">근본 원인</span></div>
+                    <div class="ox-cols">
+                        <div class="ox-box o-box"><span class="ox-badge o">O</span><div>과대망상과 무가치감은 정반대 평가처럼 보이나, 둘 다 <span class="memo-target">현재의 자신이 배우고 일해서 인정받을 만한 것을 만들어 낼 가능성을 건너뛴다</span>는 점이 같다.</div></div>
+                        <div class="ox-box x-box"><span class="ox-badge x">X</span><div>사랑받고 싶은 사람은 자신이 먼저 다가가 관계를 바꿀 수 있다고 믿기 때문에 자신의 외모와 타고난 재능만 점검한다.</div></div>
+                    </div>
+                </div>
+                <div class="ox-pair">
+                    <div class="ox-topic"><span>3. 모욕 뒤늦은 반론 · 사물 · 고소공포증 (2쪽)</span><span class="ox-topic-tag">시점과 단정</span></div>
+                    <div class="ox-cols">
+                        <div class="ox-box o-box"><span class="ox-badge o">O</span><div>모욕 당시 부당함조차 못 느끼다 며칠 뒤 깨닫는 경우도 있다. 차 고장 시 <span class="memo-target">살펴보려는 시도조차 못 함</span>이 무력감이며, 고소공포증은 무력감이 원인인 경우가 <span class="memo-target">적지 않다고 추정</span>한다.</div></div>
+                        <div class="ox-box x-box"><span class="ox-badge x">X</span><div>며칠 뒤 반박 논리가 떠올랐다면 비판받을 당시에도 부당성을 알고 있었으며, 수리 기술이 없어 차를 못 고친 사람이나 모든 고소공포증은 무력감 때문이다.</div></div>
+                    </div>
+                </div>
+                <div class="ox-pair">
+                    <div class="ox-topic"><span>4. 소망의 상실과 타인 눈치 보기 (3쪽)</span><span class="ox-topic-tag">의식적 양보와 구별</span></div>
+                    <div class="ox-cols">
+                        <div class="ox-box o-box"><span class="ox-badge o">O</span><div>소망을 이룰 수 없다고 확신하여 <span class="memo-target">자신이 무엇을 바라는지조차 묻지 않게 되고</span>, 남이 가장 덜 화낼 방향을 택한 뒤 타인에게 짓밟혔다고 분노한다.</div></div>
+                        <div class="ox-box x-box"><span class="ox-badge x">X</span><div>이 사람은 자신의 소망을 분명히 알고 있으나 가족과의 갈등을 줄이기 위해 의식적으로 양보하며, 주변인이 실제로 그를 억압했다.</div></div>
+                    </div>
+                </div>
+                <div class="ox-pair">
+                    <div class="ox-topic"><span>5. 무력감의 '영향의 종류(방식)' vs '영향의 강도' (5쪽)</span><span class="ox-topic-tag">최빈출 밑줄 문장</span></div>
+                    <div class="ox-cols">
+                        <div class="ox-box o-box"><span class="ox-badge o">O</span><div>무력감이 <span class="memo-target">어떤 식으로 영향을 미치는가</span>는 무력감을 의식하는지 여부에 달렸고, <span class="memo-target">얼마나 강하게 영향을 미치는가</span>는 본질적으로 무력감 자체의 강도에 달렸다.</div></div>
+                        <div class="ox-box x-box"><span class="ox-badge x">X</span><div>무력감을 매우 희미하게만 자각하는 사람에게는 무력감이 미치는 영향의 강도 역시 그만큼 약하게 나타난다.</div></div>
+                    </div>
+                </div>
+                <div class="ox-pair">
+                    <div class="ox-topic"><span>6. 무기력한 분노 · 과도한 순응 · 불안의 두 경로 (6쪽)</span><span class="ox-topic-tag">논리 방향 판별</span></div>
+                    <div class="ox-cols">
+                        <div class="ox-box o-box"><span class="ox-badge o">O</span><div>무기력한 분노는 목표는 불명확하나 파괴적이며, 뿌리가 꺾이면 과도한 친절·순응으로 나타나기도 한다. 불안은 <span class="memo-target">분노의 억압·투영 경로</span>와 <span class="memo-target">무력감에서 직접 생기는 경로</span> 두 가지가 있다.</div></div>
+                        <div class="ox-box x-box"><span class="ox-badge x">X</span><div>분노의 결과는 항상 불안을 낳으므로 불안을 느끼는 사람은 반드시 먼저 분노와 투영을 거쳤으며, 겉으로 친절한 사람은 모두 억압된 분노를 지녔다.</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: ② 인문 건축 기행 (유현준) -->
+    <!-- ===================================================================== -->
+    <section id="tab-arch" class="tab-panel">
+        <div class="page-header">
+            <h1 class="page-title">② 유현준, 「유현준의 인문 건축 기행」 (자료집 7~12쪽)</h1>
+            <span class="page-meta">핵심: 건물명보다 '누가 어디에 서서 무엇을 보는가' 및 '보존 범위 스펙트럼'</span>
+        </div>
+
+        <!-- 블록 A: 4개 건축물 비교표 -->
+        <div class="block-card">
+            <div class="block-header indigo">
+                <span>[블록 A] 에펠탑 · 호주 · 독일 · 정부세종청사 공간과 시선 비교표</span>
+            </div>
+            <div class="block-body table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>건축물</th>
+                            <th>공간 구조와 시민의 시선</th>
+                            <th>건축적 · 민주적 의미</th>
+                            <th>선지 확대 해석 함정 (×)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="row-head">에펠탑</td>
+                            <td>철골 구조로 세운 높은 탑에 <span class="memo-target">엘리베이터로 시민이 올라 도시를 전망</span>함.</td>
+                            <td>과거 최고 권력자만 누리던 높은 시점을 일반 시민에게 돌려준 사례.</td>
+                            <td>의회 활동을 아래로 내려다보는 기능은 없음.</td>
+                        </tr>
+                        <tr>
+                            <td class="row-head">호주 국회의사당</td>
+                            <td>주변 잔디밭 공원이 <span class="memo-target">의사당 지붕까지 이어져 시민이 의원보다 높은 위치에 섬</span>.</td>
+                            <td>의원을 국민의 발아래 둔다는 민주적 공간 개념의 <span class="memo-target">시초</span>.</td>
+                            <td>유리 돔이나 천장을 열어 <span class="memo-target">아래 회의장 내부를 감시한다는 설명은 없음</span>.</td>
+                        </tr>
+                        <tr>
+                            <td class="row-head">독일 국회의사당</td>
+                            <td><span class="memo-target">유리 돔 경사로</span>를 올라 베를린 시내 전망 + <span class="memo-target">아래 회의장 의원을 내려다봄</span>(외국인도 사전 신청 시 입장 가능).</td>
+                            <td>전통 돔의 권력 상징성은 유지하되 <span class="memo-target">권력 주체를 시민으로 역전</span>(편의점 CCTV: 주인=시민, 알바=의원).</td>
+                            <td>개념의 시초는 호주임. 누구나 무절차로 들어가는 건 아님. 소련군 낙서 보존은 <span class="memo-target">'일타삼피' 3요소에서 제외</span>됨.</td>
+                        </tr>
+                        <tr>
+                            <td class="row-head">정부세종청사</td>
+                            <td>호주처럼 공원과 지붕을 이어 시민이 산책하도록 <span class="memo-target">당초 구상했으나, 보안상 극히 일부만 개방</span>.</td>
+                            <td>설계 의도와 실제 운영이 다를 수 있음을 보여 주는 사례.</td>
+                            <td>처음부터 출입을 막도록 설계한 것도, 호주처럼 전면 개방한 것도 아님.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 블록 B: O vs X 2단 대비 카드 -->
+        <div class="block-card">
+            <div class="block-header slate">
+                <span>[블록 B] 세부 지문 O vs X 함정 대비 카드 (자료집 7~12쪽 전체)</span>
+            </div>
+            <div class="block-body ox-grid">
+                <div class="ox-pair">
+                    <div class="ox-topic"><span>1. 도입부 3사례 (안도 다다오 · 장 누벨 · 노먼 포스터, 7쪽)</span><span class="ox-topic-tag">사실 vs 가정</span></div>
+                    <div class="ox-cols">
+                        <div class="ox-box o-box"><span class="ox-badge o">O</span><div>여의도 안도 다다오는 <span class="memo-target">가정</span>, 노들섬 장 누벨은 프랑스 건축가의 <span class="memo-target">일본 공모전 2등 낙선 이력</span> 때문에 무효화, 독일 포스터는 적국 영국 건축가 선정 + <span class="memo-target">소련군</span> 낙서를 의원들의 삭제 요청에도 권고해 보존.</div></div>
+                        <div class="ox-box x-box"><span class="ox-badge x">X</span><div>안도 다다오의 당선이 시민 반대로 취소되었고, 노들섬은 설계자의 일본 국적 때문에 무효화되었으며, 독일은 낙서를 남긴 소련 출신 건축가에게 개조를 맡겼다.</div></div>
+                    </div>
+                </div>
+                <div class="ox-pair">
+                    <div class="ox-topic"><span>2. 돔의 권력 상징 이유 vs 높은 시선 2가지 (8쪽)</span><span class="ox-topic-tag">근거 교환 함정</span></div>
+                    <div class="ox-cols">
+                        <div class="ox-box o-box"><span class="ox-badge o">O</span><div>전통 돔은 <span class="memo-target">나무틀 가설·축조·철거의 막대한 비용·시간</span> 때문에 권력을 상징했고, 높은 시선은 ① <span class="memo-target">골프장 티박스</span>(넓은 공간의 시각적 소유)와 ② <span class="memo-target">펜트하우스</span>(정보 비대칭) 두 이유로 권력이 된다.</div></div>
+                        <div class="ox-box x-box"><span class="ox-badge x">X</span><div>골프장 티박스 사례는 관찰자가 자신을 숨긴 채 타인을 감시하는 정보 비대칭을 설명하며, 포스터는 돔에서 권력의 의미를 완전히 제거하여 민주주의를 표현했다.</div></div>
+                    </div>
+                </div>
+                <div class="ox-pair">
+                    <div class="ox-topic"><span>3. 채광 3건물 비교 &amp; 독일 돔의 거울과 루버 (9쪽)</span><span class="ox-topic-tag">장치 역할 맞바꾸기</span></div>
+                    <div class="ox-cols">
+                        <div class="ox-box o-box"><span class="ox-badge o">O</span><div>판테온(돔 정수리 구멍), 하기아소피아(돔 하부 측창), 독일(유리 돔). 독일에서 <span class="memo-target">가운데 추 모양 거울은 햇빛을 아래로 반사</span>하고, <span class="memo-target">태양 따라 회전하는 루버는 직사광선을 차단</span>해 난반사를 만든다.</div></div>
+                        <div class="ox-box x-box"><span class="ox-badge x">X</span><div>독일 국회의사당의 거울 구조물이 태양의 위치를 따라 회전하며 직사광선을 차단하고, 루버가 회의장 내부로 빛을 반사한다.</div></div>
+                    </div>
+                </div>
+                <div class="ox-pair">
+                    <div class="ox-topic"><span>4. 메시 비유('높은 해상도')의 진짜 의미 (10쪽)</span><span class="ox-topic-tag">해설자 vs 필자</span></div>
+                    <div class="ox-cols">
+                        <div class="ox-box o-box"><span class="ox-badge o">O</span><div>해설자(공을 30cm 이상 떼지 않는 드리블)와 달리 필자는 수비수를 <span class="memo-target">팔·다리·몸통으로 나누어 빈 공간을 읽는 시각</span>을 포스터가 옛 건물을 입면과 내부 바닥으로 분리한 것에 연결한다.</div></div>
+                        <div class="ox-box x-box"><span class="ox-badge x">X</span><div>메시의 높은 해상도는 공을 몸 가까이에 두고 정밀하게 다루는 기술을 뜻하며, 이는 포스터의 정밀한 시공 기술과 대응한다.</div></div>
+                    </div>
+                </div>
+                <div class="ox-pair">
+                    <div class="ox-topic"><span>5. 허스트 타워 공사 순서 · 창문 조망 · 천창 인과 (10~11쪽)</span><span class="ox-topic-tag">선후 및 인과 왜곡</span></div>
+                    <div class="ox-cols">
+                        <div class="ox-box o-box"><span class="ox-badge o">O</span><div>① <span class="memo-target">수직 구멍에 철골 기둥을 세워 옛 입면을 먼저 붙잡은 뒤</span> ② 내부를 철거하고 46층을 신축. ③ <span class="memo-target">2~6층을 하나의 로비로 열어</span> 한 사람이 5개 층 창문을 한꺼번에 통해 도시를 조망(새 경험). ④ <span class="memo-target">천창</span>은 자연광 유입과 입면 독립감 강화.</div></div>
+                        <div class="ox-box x-box"><span class="ox-badge x">X</span><div>내부를 먼저 철거한 뒤 남은 입면을 철골로 보강했으며, 옛 입면과 새 타워 사이에 천창을 설치했기 때문에 시민들이 다섯 층의 옛 창을 한꺼번에 볼 수 있게 되었다.</div></div>
+                    </div>
+                </div>
+                <div class="ox-pair">
+                    <div class="ox-topic"><span>6. 다이아그리드 · 라퓨타 · 서울 극장 · 경회루 보존 범위 (11~12쪽)</span><span class="ox-topic-tag">일반화 경계</span></div>
+                    <div class="ox-cols">
+                        <div class="ox-box o-box"><span class="ox-badge o">O</span><div>상층부 <span class="memo-target">다이아그리드</span>는 바람·지진 등 <span class="memo-target">횡압력</span>에 대응하고 삼각 모서리 조망을 만든다. 용적률·높이 규제 완화는 건축주를 설득하기 위한 필자의 제안이며, <span class="memo-target">경회루는 목구조 전체 보존</span>, 골목길은 길의 모양 보존을 주문한다.</div></div>
+                        <div class="ox-box x-box"><span class="ox-badge x">X</span><div>허스트 타워는 용적률 완화를 실제로 적용받아 성공했으므로, 모든 역사적 건물은 전체 보존보다 입면만 남기는 부분 보존이 항상 우월하다.</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: ③ 수특: 건축·르페브르 보충 자료 -->
+    <!-- ===================================================================== -->
+    <section id="tab-suneung" class="tab-panel">
+        <div class="page-header">
+            <h1 class="page-title">③ 수능특강 「건축 구조·재료 &amp; 르페브르 공간 이론」 연계</h1>
+            <span class="page-meta">학교 지문(유현준)의 실제 사례에 수특의 공학·사회학 기준을 적용하는 연계 출제</span>
+        </div>
+
+        <!-- 블록 A: 핵심 개념 비교표 -->
+        <div class="block-card">
+            <div class="block-header emerald">
+                <span>[블록 A] 건축 역학 개념 &amp; 르페브르 3공간 · 실천 개념 정리표</span>
+            </div>
+            <div class="block-body table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>구분</th>
+                            <th>수특 지문 핵심 정의</th>
+                            <th>학교 지문 연계 적용 및 함정 포인트</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="row-head">하중 · 내력 · 응력<br><small>(수특 2번 핵심)</small></td>
+                            <td>• <strong>하중:</strong> 정하중(건물 자체 무게) + 활하중(사람·가구).<br>• <strong>내력:</strong> 외력에 대응해 부재 내부에 생기는 힘과 모멘트(<span class="memo-target">인장·압축·전단·굽힘 모멘트</span>).<br>• <strong>응력:</strong> 부재 단면에서 <span class="memo-target">단위 면적당 작용하는 힘</span>(단면적 작을수록 커짐).</td>
+                            <td>• 내력은 건물이 처음부터 가진 <span class="memo-target">일정한 고정값이 아님</span>.<br>• 학교 지문 <span class="memo-target">횡압력</span>(외부 옆 방향 힘) ≠ 수특 <span class="memo-target">압축력</span>(부재가 눌릴 때 내부 힘).<br>• 빈 건물도 정하중만으로 과도한 압축 시 <span class="memo-target">좌굴</span> 가능.</td>
+                        </tr>
+                        <tr>
+                            <td class="row-head">구조 &amp; 재료<br><small>(수특 3번 핵심)</small></td>
+                            <td>• <strong>트러스:</strong> 삼각형 반복 조합(밀워키 아트 뮤지엄).<br>• <strong>아치:</strong> 곡선을 따라 하중을 <span class="memo-target">압축력</span>으로 전달.<br>• <strong>재료:</strong> 콘크리트(압축 강도 큼, 인장 작음) + 철근(인장·압축 큼), 유리(<span class="memo-target">시각적 연속성·확장감</span>).</td>
+                            <td>• 밀워키 뮤지엄(트러스)과 허스트 타워(다이아그리드)는 <span class="memo-target">구조 자체가 조형미</span>를 만듦.<br>• 철근은 균열 가능성을 <span class="memo-target">줄이는 것</span>이지 완전히 방지하지 못함.<br>• 유리의 확장감은 물리적 면적 증가가 아닌 <span class="memo-target">시각적 효과</span>.</td>
+                        </tr>
+                        <tr>
+                            <td class="row-head">르페브르 3공간<br><small>(한 장소의 중첩)</small></td>
+                            <td>• <strong>개념화된 공간:</strong> 전문가·행정가의 계획·법규·설계.<br>• <strong>지각된 공간:</strong> 사람들의 일상적·반복적 물리적 사용.<br>• <strong>체험된 공간:</strong> 개인의 감정·상상·기억·상징적 의미.</td>
+                            <td>• 허스트 타워 적용: 2~6층 로비 설계(<span class="memo-target">개념화</span>) / 로비에 서서 창으로 도시 조망(<span class="memo-target">지각</span>) / 필자가 느낀 반전의 미학(<span class="memo-target">체험</span>).</td>
+                        </tr>
+                        <tr>
+                            <td class="row-head">모순 · 차이 공간<br>&amp; 탈영토화<br><small>(수특 4·6번)</small></td>
+                            <td>• <strong>모순 공간:</strong> 권력·자본이 기획하여 <span class="memo-target">특정 집단에 유리하거나 계층을 고착화</span>하는 지배 공간.<br>• <strong>차이 공간:</strong> 지배 공간에 맞서 형성되는 대안적 공간.<br>• <strong>탈영토화:</strong> 시민 실천으로 제도적 공간 질서를 재구성.</td>
+                            <td>• <span class="memo-target">계획과 실제 사용이 다르면 무조건 모순 공간이다(×)</span>.<br>• 탈영토화는 건물의 물리적 철거·이동이 필수 조건이 아니며, <span class="memo-target">시민이 주체가 되어 공간 질서를 바꿀 때</span> 성립.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 블록 B: O vs X 2단 대비 카드 -->
+        <div class="block-card">
+            <div class="block-header slate">
+                <span>[블록 B] 수특 보충 자료 O vs X 함정 대비 카드 (수특 1~6번 연계)</span>
+            </div>
+            <div class="block-body ox-grid">
+                <div class="ox-pair">
+                    <div class="ox-topic"><span>1. 재료의 투명성과 정치적 의미의 성립 조건</span><span class="ox-topic-tag">충분조건 함정</span></div>
+                    <div class="ox-cols">
+                        <div class="ox-box o-box"><span class="ox-badge o">O</span><div>독일 국회의사당의 민주적 공간성은 투명한 유리 재료뿐만 아니라 <span class="memo-target">아래 회의장을 내려다보는 공간 배치</span>와 <span class="memo-target">시민의 출입 허용</span>이 결합되어 성립한다.</div></div>
+                        <div class="ox-box x-box"><span class="ox-badge x">X</span><div>투명한 유리를 외벽이나 지붕 재료로 사용하면 시각적 개방감이 생기므로 그 자체로 민주적 감시 기능이 자동으로 실현된다.</div></div>
+                    </div>
+                </div>
+                <div class="ox-pair">
+                    <div class="ox-topic"><span>2. 헤이다르 알리예프 센터 (수특 6번 ③ 최중요 함정)</span><span class="ox-topic-tag">중첩 vs 충돌</span></div>
+                    <div class="ox-cols">
+                        <div class="ox-box o-box"><span class="ox-badge o">O</span><div>소비에트 양식과 구별되는 새 국가 정체성을 확립하려는 정치적 기획이 <span class="memo-target">이용자의 의미 공유·내면화로 이어져 중첩</span>되는 사례이다.</div></div>
+                        <div class="ox-box x-box"><span class="ox-badge x">X</span><div>헤이다르 알리예프 센터는 국가 정체성을 담으려는 정치적 기획과 이용자의 공간 사용 방식이 충돌하는 개념화된 공간으로 한정된다.</div></div>
+                    </div>
+                </div>
+                <div class="ox-pair">
+                    <div class="ox-topic"><span>3. 정부세종청사 vs 독일 국회의사당 vs 탈영토화</span><span class="ox-topic-tag">행위 주체 판별</span></div>
+                    <div class="ox-cols">
+                        <div class="ox-box o-box"><span class="ox-badge o">O</span><div>세종청사는 구상과 실제 개방 범위의 차이가 있으나 시민이 점유해 바꾼 것은 아니다. 독일 의사당 역시 포스터가 시민을 위해 설계한 것이지 <span class="memo-target">시민이 직접 공간 질서를 재구성한 탈영토화</span>까지는 아니다.</div></div>
+                        <div class="ox-box x-box"><span class="ox-badge x">X</span><div>포스터가 시민에게 의사당의 높은 시점을 돌려주었으므로, 독일 시민들이 제도적으로 정해진 공간의 쓰임을 스스로 재구성하는 탈영토화를 실천했음을 알 수 있다.</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 4: ④ 기후로 보는 한국사 (박정재) -->
+    <!-- ===================================================================== -->
+    <section id="tab-climate" class="tab-panel">
+        <div class="page-header">
+            <h1 class="page-title">④ 박정재, 「기후로 보는 한국사」 (자료집 13~20쪽)</h1>
+            <span class="page-meta">핵심: 1809(가뭄) vs 1815(홍수) · 1814 비축미 방출 · 임계점 · 지구 공학 3대 위험</span>
+        </div>
+
+        <!-- 블록 A: 두 화산 비교표 -->
+        <div class="block-card">
+            <div class="block-header amber">
+                <span>[블록 A] 1809년 위치 미상 화산 vs 1815년 탐보라 화산 정밀 대조표</span>
+            </div>
+            <div class="block-body table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>비교 기준</th>
+                            <th>1809년 초 위치 미상 화산</th>
+                            <th>1815년 4월 탐보라 화산</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="row-head">공통 냉각 원리</td>
+                            <td colspan="2">화산 분출 이산화황 + 대기 수증기 → <span class="memo-target">황산염 에어로졸</span>(대기 최대 <span class="memo-target">2~3년</span> 체류) → 태양 에너지 차단 → 지구 기온 하강.</td>
+                        </tr>
+                        <tr>
+                            <td class="row-head">폭발 및 증거</td>
+                            <td>정확한 화산 위치는 미상이나 <span class="memo-target">그린란드·남극 빙하 코어</span>에 흔적 잔존. 황산염 농도 최고점은 <span class="memo-target">1810년</span>.</td>
+                            <td>인도네시아 숨바와섬 폭발. 1816년 유럽·북미 <span class="memo-target">'여름이 없는 해'</span> 초래.</td>
+                        </tr>
+                        <tr>
+                            <td class="row-head">한반도 강수 변화</td>
+                            <td>강수 부족 → <span class="memo-target">극심한 가뭄과 흉년</span> (돌턴 극소기 배경).</td>
+                            <td>강수 증가 → <span class="memo-target">오랜 장마와 홍수</span> (1816 <span class="memo-target">기청제</span>=맑기를 비는 제사, 1817 삼남 수해·전염병).</td>
+                        </tr>
+                        <tr>
+                            <td class="row-head">그림 8-2 지표 및<br>가장 유력한 함정</td>
+                            <td>• 1810년 전세 수입 <span class="memo-target">5만 5천여 석</span>까지 감소(19만 4천여 결 면세).<br>• 1811년부터 비축미 급감.<br>• 기근 종료 후에도 경작지 미회복으로 <span class="memo-target">1862년까지 두 해 제외 10만 석을 넘지 못함 → '임계점' 근거</span>.</td>
+                            <td>• <span class="memo-target">[최빈출 함정] 1815년 쌀 보유량 감소</span>는 탐보라 폭발이 아니라 <span class="memo-target">1년 전인 1814년 기근 구제용 비축미 방출 결과</span>.<br>• 1816~1817년 비축미 일부 회복(풍년은 아니며 삶은 여전히 고통).</td>
+                        </tr>
+                        <tr>
+                            <td class="row-head">사회적 파급</td>
+                            <td>1811년 <span class="memo-target">홍경래의 난</span> 빈농 가담의 결정적 촉매.</td>
+                            <td>홍수·전염병 피해는 컸으나 1809년급 식량 위기·대규모 민란으로 확대되지는 않음.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 블록 B: O vs X 2단 대비 카드 -->
+        <div class="block-card">
+            <div class="block-header slate">
+                <span>[블록 B] 세부 지문 O vs X 함정 대비 카드 (자료집 13~20쪽 전체)</span>
+            </div>
+            <div class="block-body ox-grid">
+                <div class="ox-pair">
+                    <div class="ox-topic"><span>1. 홍경래 격문 · 평안도 상인과 빈농 · 1809년 직접 계기 (13~16쪽)</span><span class="ox-topic-tag">원인과 동기 분리</span></div>
+                    <div class="ox-cols">
+                        <div class="ox-box o-box"><span class="ox-badge o">O</span><div>평안도 출신 중앙 진출은 차별받았으나 대청 무역 상인의 부를 갈취할 수 있어 <span class="memo-target">평안감사 직책은 인기 높았다</span>. 주도층은 정치·지역 차별 타파, 빈농은 생존·수탈 해방이 동기이며, <span class="memo-target">1809년 화산은 대기근의 직접 계기</span>이다.</div></div>
+                        <div class="ox-box x-box"><span class="ox-badge x">X</span><div>홍경래는 격문에서 화산 활동에 따른 기후 변화를 봉기 근거로 제시했으며, 필자는 정치적 원인을 부정하고 화산 폭발을 홍경래의 난의 유일한 원인으로 확정했다.</div></div>
+                    </div>
+                </div>
+                <div class="ox-pair">
+                    <div class="ox-topic"><span>2. 사료 역할 구분: 송지렴 상소 · 1811 비변사 보고 · 백경해 (14~15쪽)</span><span class="ox-topic-tag">보고 vs 실행</span></div>
+                    <div class="ox-cols">
+                        <div class="ox-box o-box"><span class="ox-badge o">O</span><div>송지렴 상소는 남부 기근의 참혹상을, 백경해 기록은 구휼 요청 묵살과 환곡 독촉을, 1811 비변사 보고는 <span class="memo-target">진휼 필요성이 중앙에 보고되었음</span>을 보여 준다.</div></div>
+                        <div class="ox-box x-box"><span class="ox-badge x">X</span><div>1811년 비변사 보고 직후 중앙 정부가 평안도에 충분한 구휼미를 즉각 배분하여 농민의 불만을 해소하였다.</div></div>
+                    </div>
+                </div>
+                <div class="ox-pair">
+                    <div class="ox-topic"><span>3. '임계점'의 장기 추세 vs 황산염 체류 기간 (15~16쪽)</span><span class="ox-topic-tag">지속 기간 혼동</span></div>
+                    <div class="ox-cols">
+                        <div class="ox-box o-box"><span class="ox-badge o">O</span><div>황산염 입자는 대기에 <span class="memo-target">최대 2~3년</span> 머무르나, 기근 이후 경작지 면적이 회복되지 않아 <span class="memo-target">1862년까지 전세 수입이 10만 석을 넘지 못한 것</span>이 조세 규모 자체를 바꾼 임계점의 근거다.</div></div>
+                        <div class="ox-box x-box"><span class="ox-badge x">X</span><div>1810년 이후 수십 년 동안 전세 수입이 낮았던 사실은 화산의 황산염 입자가 그 기간 내내 대기에 머물렀음을 입증한다.</div></div>
+                    </div>
+                </div>
+                <div class="ox-pair">
+                    <div class="ox-topic"><span>4. 지구 공학(성층권 이산화황 주입) 3대 위험 &amp; 두 화산 연결 (17~18쪽)</span><span class="ox-topic-tag">냉각 인정 · 실행 경계</span></div>
+                    <div class="ox-cols">
+                        <div class="ox-box o-box"><span class="ox-badge o">O</span><div>필자는 성층권 에어로졸 주입의 저비용·냉각 효과는 인정하면서도 ① <span class="memo-target">결정 주체 불분명</span> ② <span class="memo-target">불가역성</span>(유지 시 해양 산성화, 중단 시 누적 온실가스로 급격한 온난화) ③ <span class="memo-target">물 순환 변화에 따른 지역 강수 피해</span>(두 화산 사례가 직접 뒷받침) 때문에 반대한다.</div></div>
+                        <div class="ox-box x-box"><span class="ox-badge x">X</span><div>필자는 두 화산 사례를 통해 화산 위치와 규모에 따라 가뭄과 홍수를 예측하는 기준을 완성했으며, 에어로졸 입자가 영구히 남기 때문에 중단할 수 없다고 본다.</div></div>
+                    </div>
+                </div>
+                <div class="ox-pair">
+                    <div class="ox-topic"><span>5. 『프랑켄슈타인』 이중 역할 &amp; SF 작품들 (19~20쪽)</span><span class="ox-topic-tag">성공 이후의 책임</span></div>
+                    <div class="ox-cols">
+                        <div class="ox-box o-box"><span class="ox-badge o">O</span><div>1816년 스위스 악천후 속 <span class="memo-target">바이런의 제안</span>으로 메리 셸리가 구상(2년 뒤 출간)한 역사적 결과물이자, 빅터가 창조에 <span class="memo-target">성공한 뒤 사후 책임을 외면</span>해 파국을 맞은 경고를 담고 있다. 결론은 <span class="memo-target">최후의 수단</span>이다.</div></div>
+                        <div class="ox-box x-box"><span class="ox-badge x">X</span><div>빅터의 실험이 기술적으로 실패한 것처럼 냉각 시도도 기온을 낮추는 데 실패할 것이며, 셸리는 사회 불안을 보고 직접 괴담 쓰기를 제안해 그날 소설을 완성했다.</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 5: ⑤ 과학하는 마음 (장하석) -->
+    <!-- ===================================================================== -->
+    <section id="tab-science" class="tab-panel">
+        <div class="page-header">
+            <h1 class="page-title">⑤ 장하석, 「장하석의 과학하는 마음」 (자료집 21~27쪽)</h1>
+            <span class="page-meta">핵심: 23쪽 '적용 범위 내 진실'과 27쪽 '영원한 진리 없음'의 양립 구조</span>
+        </div>
+
+        <!-- 블록 A: 핵심 대조표 -->
+        <div class="block-card">
+            <div class="block-header blue">
+                <span>[블록 A] 「과학하는 마음」 핵심 쌍(Pair) 개념 정밀 대조표</span>
+            </div>
+            <div class="block-body table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>대조 쌍</th>
+                            <th>개념 A (유지 · 신뢰 · 수용)</th>
+                            <th>개념 B (변화 · 비판 · 재평가)</th>
+                            <th>시험 출제 핵심 연결</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="row-head">패러다임과<br>옛 이론의 생존<br><small>(22~23쪽)</small></td>
+                            <td><strong>정상과학:</strong> 기존 패러다임 틀 안에서 <span class="memo-target">새로운 지식을 발견</span>(보수적이면서 진보적).<br><strong>옛 이론 생존 3근거:</strong> ① <span class="memo-target">실용성</span>(화성 우주선) ② <span class="memo-target">개념 계승</span>(질량·전하) ③ <span class="memo-target">새 연구 전제</span>(유기화학 분자구조식).</td>
+                            <td><strong>과학혁명:</strong> 기존 지식·방법론의 <span class="memo-target">틀 자체를 깨고 교체</span>.<br><strong>쿤 비판:</strong> 새 패러다임 등장 시 옛 이론이 <span class="memo-target">완전히 폐기된다는 단순화만 수정</span>(구분 자체는 수용).</td>
+                            <td>23쪽(<span class="memo-target">적용 범위 내 불변의 진실</span>)과 27쪽(<span class="memo-target">영원한 진리 없음</span>)은 모순이 아니라, 폐기 거부 vs 재평가 개방의 조화.</td>
+                        </tr>
+                        <tr>
+                            <td class="row-head">두 방향의<br>겸허함<br><small>(23쪽)</small></td>
+                            <td><strong>1차 겸허함 (19세기 말 물리학):</strong> 현재 지식으로 <span class="memo-target">중요한 발견이 끝났다고 단정하지 않음</span> → 새 발견 수용.</td>
+                            <td><strong>2차 겸허함 (혁명 이후):</strong> 최신 이론만으로 <span class="memo-target">모든 문제를 해결할 수 있다고 단정하지 않음</span> → 유용한 옛 지식 보존.</td>
+                            <td>서답형 빈출: 두 방향의 겸허함을 <span class="memo-target">모두 서술</span>해야 완전한 정답.</td>
+                        </tr>
+                        <tr>
+                            <td class="row-head">두 가지<br>불확실성<br><small>(24~26쪽)</small></td>
+                            <td><strong>과학지식의 불확실성:</strong> 변종·관측의 한계(오미크론) → 연구 확답을 기다리되 <span class="memo-target">현재 최선의 근거로 즉각 대처·수정</span>.</td>
+                            <td><strong>민주사회의 불확실성:</strong> 독재의 강제 통제 대신 <span class="memo-target">설득과 합의 절차</span>를 택한 고귀한 불확실성.</td>
+                            <td>갤브레이스 비유: 과거 의학 성공은 인정하되 <span class="memo-target">'모든 병 정복' 환상</span>을 경계.</td>
+                        </tr>
+                        <tr>
+                            <td class="row-head">신뢰의 2단계 &amp;<br>철회 기준<br><small>(26~27쪽)</small></td>
+                            <td><strong>과학의 수용 단계:</strong> 터스키기 매독 연구(치료제 개발 후 방치, <span class="memo-target">사과·보상 후에도 불신 지속</span>).<br><strong>지식 생산 단계:</strong> 일기예보(<span class="memo-target">전문가조차 타 전문가·기구·모형에 의존</span>).</td>
+                            <td><strong>잠정적 신뢰 철회 2기준:</strong><br>① <span class="memo-target">과학자·연구자</span>: 정직성 훼손 시(황우석).<br>② <span class="memo-target">과학 이론</span>: 관측과의 지속적 불일치 누적 시 재평가.</td>
+                            <td>불신 이유 이해 ≠ 백신 회피 정당화.<br>정직한 불일치 공개 시 <span class="memo-target">연구자 신뢰↑, 이론 신뢰↓</span> 가능.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 블록 B: O vs X 2단 대비 카드 -->
+        <div class="block-card">
+            <div class="block-header slate">
+                <span>[블록 B] 세부 지문 O vs X 함정 대비 카드 (자료집 21~27쪽 전체)</span>
+            </div>
+            <div class="block-body ox-grid">
+                <div class="ox-pair">
+                    <div class="ox-topic"><span>1. 보수와 진보의 양립과 갈등 · 미 국회의사당 난입 (21~22쪽)</span><span class="ox-topic-tag">정의 vs 우선순위</span></div>
+                    <div class="ox-cols">
+                        <div class="ox-box o-box"><span class="ox-badge o">O</span><div>보수(좋은 것 유지)와 진보(나쁜 것 개선)는 개념상 양립 가능하나 <span class="memo-target">무엇을 먼저 개선할지 우선순위가 달라</span> 갈등이 남는다(노동자 vs 성소수자). 2021 미 의사당 난입은 진정한 보수에 반한다.</div></div>
+                        <div class="ox-box x-box"><span class="ox-badge x">X</span><div>필자는 보수와 진보의 개념을 바르게 정의하기만 하면 현실 정치의 가치 갈등도 모두 자연스럽게 해소된다고 본다.</div></div>
+                    </div>
+                </div>
+                <div class="ox-pair">
+                    <div class="ox-topic"><span>2. 고전역학 · 일반상대성 이론 · 양자역학 · 분자구조식 (22~23쪽)</span><span class="ox-topic-tag">사례별 역할 구분</span></div>
+                    <div class="ox-cols">
+                        <div class="ox-box o-box"><span class="ox-badge o">O</span><div>화성 우주선 궤적에 양자역학은 <span class="memo-target">중력·입자 과다 문제</span>로, 일반상대성 이론은 <span class="memo-target">수학적 비실용성</span>으로 부적합하다. 유기화학의 옛 분자구조식은 <span class="memo-target">양자화학 정밀 계산의 전제</span>로 쓰인다.</div></div>
+                        <div class="ox-box x-box"><span class="ox-badge x">X</span><div>일반상대성 이론도 양자역학처럼 중력을 다루지 못하며, 양자화학의 정밀 계산이 먼저 이루어진 덕분에 옛 분자구조식이 비로소 확립될 수 있었다.</div></div>
+                    </div>
+                </div>
+                <div class="ox-pair">
+                    <div class="ox-topic"><span>3. 1803년 노르망디 운석 사건과 신뢰의 3층 구조 (23~24쪽)</span><span class="ox-topic-tag">실존 vs 미신 해석</span></div>
+                    <div class="ox-cols">
+                        <div class="ox-box o-box"><span class="ox-badge o">O</span><div>주민(목격), 비오(성분 분석+인터뷰), 동료 과학자(편견 철회·연구). 운석의 실존은 입증됐으나 <span class="memo-target">신비로운 징조라는 해석까지 승인된 건 아니다</span>. 제도는 재검증 부담을 덜어 주지만 <span class="memo-target">누구를 믿을지 판단할 개인의 책임</span>과 정직성(율곡 이이)은 남는다.</div></div>
+                        <div class="ox-box x-box"><span class="ox-badge x">X</span><div>비오는 낙하 순간을 직접 목격해 증언이 불필요했으며, 증언의 일치를 근거로 신비로운 징조라는 기존 해석도 존중해야 한다고 주장했고, 사회 제도가 마련되면 개인의 판단 의무는 사라진다.</div></div>
+                    </div>
+                </div>
+                <div class="ox-pair">
+                    <div class="ox-topic"><span>4. 일기예보의 인식론적 한계 &amp; 시민과 과학자의 쌍방 의무 (26~27쪽)</span><span class="ox-topic-tag">결론의 두 축</span></div>
+                    <div class="ox-cols">
+                        <div class="ox-box o-box"><span class="ox-badge o">O</span><div>일기예보 사례는 지식 생산에 신뢰가 필요하다는 현실적 이유를 보여 주며(철학적·인식론적 증명은 책 범위 밖), 시민에게는 <span class="memo-target">겸허함과 비판적 재평가</span>를, 과학자·권력자에게는 <span class="memo-target">권위 강요 대신 정직과 성과</span>를 요구한다.</div></div>
+                        <div class="ox-box x-box"><span class="ox-badge x">X</span><div>필자는 과학의 모든 기초 이론이 참임을 철학적으로 증명했으며, 시민이 전문가를 무조건 믿고 따르는 것만이 불확실성 시대의 유일한 해법이라고 결론짓는다.</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 6: 실전 퀴즈 (27문항 집중 카드) -->
+    <!-- ===================================================================== -->
+    <section id="tab-quiz" class="tab-panel">
+        <div class="page-header">
+            <h1 class="page-title">실전 고난도 객관식 퀴즈 (27문항)</h1>
+            <span class="page-meta">GPT 실전 문제 + 6대 함정 공식 완벽 반영</span>
+        </div>
+
+        <div class="quiz-toolbar">
+            <div class="quiz-filters">
+                <button class="qfilter-btn active" data-qcat="all" onclick="setQuizFilter('all')">전체 (27)</button>
+                <button class="qfilter-btn" data-qcat="fromm" onclick="setQuizFilter('fromm')">① 무력감 (6)</button>
+                <button class="qfilter-btn" data-qcat="arch" onclick="setQuizFilter('arch')">②③ 건축·수특 (8)</button>
+                <button class="qfilter-btn" data-qcat="climate" onclick="setQuizFilter('climate')">④ 기후한국사 (6)</button>
+                <button class="qfilter-btn" data-qcat="science" onclick="setQuizFilter('science')">⑤ 과학하는 마음 (5)</button>
+                <button class="qfilter-btn" data-qcat="mix" onclick="setQuizFilter('mix')">복합 지문 (2)</button>
+                <button class="qfilter-btn wrong-tab" data-qcat="wrong" onclick="setQuizFilter('wrong')">오답만 다시 풀기 (<span id="wrongBadgeCount">0</span>)</button>
+            </div>
+            <div class="quiz-stats">
+                <span class="stat-pill" style="color: var(--accent-green);">정답 <span id="statCorrect">0</span></span>
+                <span class="stat-pill" style="color: var(--accent-red);">오답 <span id="statWrong">0</span></span>
+                <button class="qfilter-btn" onclick="resetQuiz()">초기화</button>
+            </div>
+        </div>
+
+        <div id="quizCardContainer" class="quiz-card"></div>
+
+        <div class="quiz-nav-bar">
+            <button id="prevQBtn" class="qnav-btn" onclick="stepQuiz(-1)">← 이전 문제</button>
+            <span id="quizPageText" style="font-weight: 800; font-size: 0.9rem; color: var(--text-sub);">1 / 27</span>
+            <button id="nextQBtn" class="qnav-btn primary" onclick="stepQuiz(1)">다음 문제 →</button>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 7: 서답형 훈련 (9문항) -->
+    <!-- ===================================================================== -->
+    <section id="tab-essay" class="tab-panel">
+        <div class="page-header">
+            <h1 class="page-title">조건형 서답형 실전 훈련 (9문항)</h1>
+            <span class="page-meta">중간고사 서답형 스타일 &lt;조건&gt; 완벽 반영</span>
+        </div>
+        <div id="essayContainer"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 8: 직전 5분 체크 (15대 경계선) -->
+    <!-- ===================================================================== -->
+    <section id="tab-check" class="tab-panel">
+        <div class="page-header">
+            <h1 class="page-title">시험 직전 5분: 15대 결정적 경계선 최종 점검</h1>
+            <span class="page-meta" id="checkProgressBadge">점검 완료 0 / 15</span>
+        </div>
+        <div id="checkContainer"></div>
+    </section>
+
+</main>
+
+<script>
+    // =========================================================================
+    // 1. 암기 모드 (핵심 키워드 블러 가리기 및 개별 클릭 오픈)
+    // =========================================================================
+    let isMemoActive = false;
+
+    function toggleMemoMode() {
+        isMemoActive = !isMemoActive;
+        const btn = document.getElementById('memoModeBtn');
+        const label = document.getElementById('memoModeLabel');
+        if (isMemoActive) {
+            document.body.classList.add('memo-active');
+            btn.classList.add('active');
+            label.textContent = '암기 모드: 핵심 키워드 가리기 ON (클릭 시 열림)';
+            document.querySelectorAll('.memo-target').forEach(el => el.classList.remove('revealed'));
+        } else {
+            document.body.classList.remove('memo-active');
+            btn.classList.remove('active');
+            label.textContent = '암기 모드: 핵심 키워드 가리기 OFF';
+        }
+    }
+
+    document.addEventListener('click', function(e) {
+        if (isMemoActive && e.target.classList.contains('memo-target')) {
+            e.target.classList.toggle('revealed');
+        }
+    });
+
+    // =========================================================================
+    // 2. 1-Depth 메인 탭 전환
+    // =========================================================================
+    function openTab(tabId) {
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+
+        document.querySelectorAll('.nav-btn').forEach(b => {
+            b.classList.toggle('active', b.dataset.target === tabId);
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 3. 실전 퀴즈 27문항 데이터 (GPT 대화 실전 문항 + 본문/수특 세부 함정)
+    // =========================================================================
+    const QUIZ_LIST = [
+        {
+            id: 1, cat: 'fromm', catLabel: '① 무력감에 대하여 · 대화 실전문제',
+            q: '다음 <보기>를 에리히 프롬의 관점에서 이해한 것으로 적절하지 않은 것은?',
+            passage: '<보기>\n(가) 수현은 토론에서 친구가 해 준 비판이 타당하다고 그 자리에서 받아들였다. 집에 와서야 그 비판이 자기 주장을 잘못 이해한 데서 나왔다는 것을 깨달았다. 며칠 뒤 비슷한 일이 생기자 이번에도 아무 말도 하지 못했다.\n(나) 지민은 글을 써야 하는데 매일 새 자료를 수집한다. 첫 문단을 써 보라는 친구의 말에는 "오늘도 인터뷰를 두 건이나 했는데 어떻게 내가 글쓰기를 피하고 있다는 거야?"라고 답한다.\n(다) 현우는 자신이 주도하지 않은 회의에서 팀의 제안이 좋은 평가를 받았는데도 개인적으로 패배했다고 느꼈다. 다음 회의에서는 다른 사람이 발언할 순서까지 자신이 정하려 했다.',
+            options: [
+                '① 수현에게 뒤늦게 반론이 떠올랐다는 사실만으로는 비판을 받던 순간에도 그 부당함을 알아차렸다고 판단하기 어렵다.',
+                '② 지민이 한 인터뷰가 실제로 글의 소재가 될 수 있더라도, 그 사실만으로 지민의 행동을 진짜 활동성으로 확정할 수 없다.',
+                '③ 지민은 인터뷰를 하면 그 행위 자체의 힘으로 글이 완성된다고 믿으므로, 그의 행동은 마법적 제스처로 이해할 수 있다.',
+                '④ 현우가 패배감을 느낀 이유는 팀의 객관적 성과보다 자신이 상황을 통제했는지를 판단 기준으로 삼았기 때문이라고 볼 수 있다.',
+                '⑤ 수현과 현우는 모두 무력감과 연결해 볼 수 있지만, 수현에게서는 공격을 방어하지 못하는 모습이, 현우에게서는 통제 욕구가 다시 강화되는 모습이 드러난다.'
+            ],
+            ans: 2,
+            exp: '정답: ③\n• 지민이 인터뷰를 언급한 목적은 "나는 지금 열심히 일하고 있다"는 증거를 내세워 핵심 과제(글쓰기) 회피를 가리려는 \'분주함(가짜 활동성)\'입니다. 인터뷰라는 행동 자체가 글을 저절로 완성시킬 인과적 효력을 지녔다고 믿는다는 단서는 없으므로 마법적 제스처가 아닙니다.'
+        },
+        {
+            id: 2, cat: 'fromm', catLabel: '① 무력감에 대하여 · 자료집 1~3쪽',
+            q: '「무력감에 대하여」의 자료집 1~3쪽 내용을 바탕으로 추론한 것으로 가장 적절한 것은?',
+            options: [
+                '① 글의 앞부분에서 당사자가 공격적인 말을 내뱉는 까닭은, 타인에게 품은 분노를 억압한 뒤 상대방이 자신에게 화가 났다고 투영했기 때문이다.',
+                '② 과대망상과 무가치감은 상반된 자기평가처럼 보이지만, 현재의 자신이 배우고 일해서 인정받을 만한 것을 만들어 낼 가능성을 건너뛴다는 점에서 공통된다.',
+                '③ 차가 고장 났을 때 수리 기술이 부족하여 끝내 고치지 못한 사람은 사물에 대한 무력감에 빠진 전형적인 사례에 해당한다.',
+                '④ 매주 새로운 계획을 세우며 자신을 바꾸겠다고 선언하는 사람은 실제로는 변화를 바라는 마음 자체가 없는 거짓된 태도를 보인다.',
+                '⑤ 주변 사람의 눈치를 보며 남들이 가장 덜 화낼 방향으로 결정하는 사람은 자신의 소망을 분명히 알고 있으나 갈등을 줄이려 의식적으로 양보하는 것이다.'
+            ],
+            ans: 1,
+            exp: '정답: ②\n• ① 1쪽의 공격적 발언은 자기 말이 상처를 줄 수 있다고 생각하지 못한 사례이지 6쪽의 투영이 아닙니다.\n• ③ 고치지 못한 결과가 아니라 어디가 고장인지 살펴보려는 시도조차 못 함이 무력감입니다.\n• ④ 변화를 바라는 마음은 실제이나 결정적 힘을 외부에 둡니다.\n• ⑤ 자신이 무엇을 바라는지조차 묻지 않는 소망의 상실 상태입니다.'
+        },
+        {
+            id: 3, cat: 'fromm', catLabel: '① 무력감에 대하여 · 자료집 3~5쪽',
+            q: '무력감을 합리화하는 방식에 대한 설명으로 적절하지 않은 것은?',
+            options: [
+                '① 보고서를 쓰지 못할 것 같은 공무원이 실제로 상사를 자극해 해고당하는 상황을 만들었다면, 외부의 불행이 실제이므로 무력감의 정당화라고 볼 수 없다.',
+                '② 자신을 불행하게 만드는 행동에는 무력감을 정당화하려는 욕구 외에 다른 원인도 작용할 수 있다.',
+                '③ 새 백지 한 장이 생기면 글이 저절로 풀릴 것이라는 기대는 기적에 대한 믿음에, 7년간 걸작을 쓰겠다며 집필을 미루는 태도는 시간에 대한 믿음에 가깝다.',
+                '④ 사회경제적 영역에서 무력한 사람이 가정에서 실제로 권력을 행사할 수 있다면, 작은 영역의 지배로 큰 무력감을 보상하며 일생 균형을 유지할 수도 있다.',
+                '⑤ 무력감을 억압하는 과보상 행동 역시 원문에서는 무력감을 위로하는 합리화의 한 형태로 다루어진다.'
+            ],
+            ans: 0,
+            exp: '정답: ①\n• 현실에 불행한 상황이 실제로 존재하는지와 그 상황을 무력감 정당화의 핑계로 사용하는지는 별개의 판단입니다.'
+        },
+        {
+            id: 4, cat: 'fromm', catLabel: '① 무력감에 대하여 · 자료집 5~6쪽',
+            q: '자료집 5~6쪽의 \'무력감의 영향\'과 \'분노 및 불안\'에 대한 이해로 가장 적절한 것은?',
+            options: [
+                '① 무력감을 매우 희미하게만 자각하는 사람에게는 무력감이 미치는 영향의 강도 역시 그만큼 약하게 나타난다.',
+                '② 무력감에서 비롯된 무기력한 분노는 강도가 약하기 때문에 외부 세계나 자기 자신을 파괴하는 힘으로 이어지지 않는다.',
+                '③ 분노의 결과는 항상 불안을 낳으므로, 불안을 느끼는 사람은 반드시 먼저 타인에 대한 분노와 투영 과정을 거쳤다고 보아야 한다.',
+                '④ 무력감이 어떤 방식으로 영향을 미치는지는 의식 여부에 따라 달라지지만, 얼마나 강하게 영향을 미치는지는 본질적으로 무력감 자체의 강도에 달려 있다.',
+                '⑤ 분노와 반항의 뿌리가 꺾여 과도한 친절과 순응으로 나타나는 경우가 있으므로, 겉으로 친절한 사람은 모두 억압된 분노를 지녔다고 단정할 수 있다.'
+            ],
+            ans: 3,
+            exp: '정답: ④\n• ① 의식하는 정도가 희미해도 무력감 자체의 강도는 매우 강할 수 있습니다.\n• ② 무기력한 분노는 목표가 불명확할 뿐 오히려 더 파괴적일 수 있습니다.\n• ③ 무력감에서 곧장 불안이 생기는 경로도 있으므로 역은 성립하지 않습니다.\n• ⑤ 모든 친절한 사람을 숨은 분노로 확정할 수 없습니다.'
+        },
+        {
+            id: 5, cat: 'fromm', catLabel: '① 무력감에 대하여 · 학습지 민서 사례',
+            q: '학습지의 \'민서\'(발표문 작성을 미루고 계획표를 짜며 책·도구를 사고, 다음 주가 되면 의욕이 생기겠지 기다리며 불안과 짜증을 느낌)에 대한 분석으로 적절하지 않은 것은?',
+            options: [
+                '① 민서가 계획표를 짜고 관련 책을 여러 권 빌린 행동은 핵심 과제인 발표문 작성을 대신하여 무력감을 가리는 가짜 활동성이다.',
+                '② 민서가 \'다음 주가 되면 의욕이 생기겠지\'라고 생각하는 것은 시간이 흐르면 저절로 해결되리라 기대하는 시간에 대한 믿음이다.',
+                '③ 민서가 계획표를 만든 행동 자체를 발표 성공을 불러오는 주술적 수단으로 믿는다는 단서가 있어야 마법적 제스처로 분류할 수 있다.',
+                '④ 발표일이 다가올수록 민서가 느끼는 불안과 짜증은 무력감이 분노·불안을 낳고 그 불안이 다시 무력감을 심화하는 악순환을 보여 준다.',
+                '⑤ 민서가 친구들에게 발표 준비를 거의 끝냈다고 말한 것은 무력감을 완전히 자각하여 정신분석적 극복 단계에 들어섰음을 의미한다.'
+            ],
+            ans: 4,
+            exp: '정답: ⑤\n• 준비를 거의 끝냈다고 말하는 행동은 7년간 걸작을 쓰겠다고 떠벌린 작가처럼 무력감을 은폐·합리화하는 기제입니다.'
+        },
+        {
+            id: 6, cat: 'arch', catLabel: '② 인문 건축 기행 · 대화 실전문제',
+            q: '다음 <보기>를 「유현준의 인문 건축 기행」과 연결한 학생의 반응으로 적절하지 않은 것은?',
+            passage: '<보기>\n어느 시가 오래된 시청사를 개조하려 한다. 주민들이 기억하는 것은 광장에서 올려다보던 시계탑과 매일 시장으로 걸어가던 좁은 통로다. 시는 시계탑의 외관을 남기고 통로의 모양을 유지하는 대신, 낡은 사무동 내부는 새로 짓기로 했다. 시민이 꼭대기에서 도시를 내다볼 수 있는 전망대도 설계했다. 다만 완공 뒤에는 보안 문제로 관계자만 전망대에 출입하게 되었다.',
+            options: [
+                '① 주민들의 기억이 건물 전체에 똑같이 깃들어 있다고 전제하지 않고 시계탑과 통로를 구별한 점은 메시의 비유와 연결할 수 있겠어.',
+                '② 오래된 사무동 내부를 바꾼다는 사실만으로 역사적 가치를 포기했다고 판단하기는 어렵겠어.',
+                '③ 전망대에 오른 사람이 도시를 넓게 바라볼 수 있으므로, 완공 뒤에는 에펠탑처럼 최고 권력자의 시선을 일반 시민에게 돌려주었다고 할 수 있겠어.',
+                '④ 전망대를 시민에게 열려던 구상과 실제 운영 사이의 차이는 정부세종청사를 평가한 필자의 관점에서 비판할 수 있겠어.',
+                '⑤ 설령 전망대가 시민에게 개방되더라도, 도시를 전망할 수 있다는 사실만으로 독일 의사당처럼 공직자의 업무를 볼 수 있다고 판단할 수는 없겠어.'
+            ],
+            ans: 2,
+            exp: '정답: ③\n• 높은 곳에서 도시를 볼 수 있는 물리적 시설은 생겼으나 완공 뒤 출입 주체가 \'관계자\'로 제한되었으므로 시민에게 권력자의 시선을 돌려주었다는 평가는 성립하지 않습니다.'
+        },
+        {
+            id: 7, cat: 'arch', catLabel: '② 인문 건축 기행 · 자료집 7~9쪽',
+            q: '「독일 국회의사당: 국회의원은 국민보다 아랫사람이다」의 내용과 일치하지 않는 것은?',
+            options: [
+                '① 호주 국회의사당은 잔디밭 공원이 지붕으로 이어져 시민이 의원보다 위에 서는 개념의 시초이나, 시민이 유리 돔에서 회의장 안을 내려다보는 장치는 독일 국회의사당에 나타난다.',
+                '② 독일 국회의사당의 가운데 거울 구조물은 태양 위치를 따라 회전하며 직사광선을 차단하고, 루버는 햇빛을 아래 회의장으로 반사하는 친환경 기능을 수행한다.',
+                '③ 골프장 티박스 사례는 넓은 공간을 시각적으로 소유하는 권력을, 펜트하우스 사례는 볼 수 있는 정보량의 차이가 권력 차이로 이어지는 구조를 설명한다.',
+                '④ 독일 의원들은 처음에 소련군 낙서를 지워 달라고 요청했으나, 역사의 일부로 남기자는 포스터의 권고를 수용하였다.',
+                '⑤ 노들섬 오페라하우스 공모전 무효화 사례에서 문제가 된 것은 설계자의 국적이 아니라 프랑스 건축가 장 누벨의 안이 일본 공모전에서 낙선한 이력이었다.'
+            ],
+            ans: 1,
+            exp: '정답: ②\n• 가운데 추 모양의 거울 구조물이 햇빛을 아래 회의장으로 반사하고, 태양 위치에 따라 회전하는 루버가 직사광선을 차단합니다.'
+        },
+        {
+            id: 8, cat: 'arch', catLabel: '② 인문 건축 기행 · 자료집 10~12쪽',
+            q: '「허스트 타워: 무엇을 보존할 것인가?」에 대한 이해로 가장 적절한 것은?',
+            options: [
+                '① 기존 건물의 내부를 먼저 철거한 뒤, 홀로 남은 석조 입면 외벽이 무너지지 않도록 수직 구멍을 뚫어 철골 기둥을 보강하였다.',
+                '② 옛 입면과 새 타워 사이에 천창을 설치했기 때문에, 2층 높이 로비에 선 시민들이 다섯 개 층의 옛 창문을 한꺼번에 통해 맨해튼을 볼 수 있게 되었다.',
+                '③ 포스터는 옛 허스트 사옥에서 여러 층의 창을 한눈에 보던 기존의 조망 경험을 그대로 보존하기 위해 입면을 남기기로 결정했다.',
+                '④ 필자는 허스트 타워의 성공을 근거로 모든 역사적 건축물은 전체 보존보다 입면만 남기는 부분 보존이 항상 우월하다고 주장한다.',
+                '⑤ 필자는 부분 보존에 따르는 추가 공사비를 건축주가 감수하도록 유도하기 위해 용적률 추가나 높이 규제 완화 인센티브를 제안한다.'
+            ],
+            ans: 4,
+            exp: '정답: ⑤\n• ① 먼저 철골 기둥으로 입면을 지지한 뒤 내부 철거.\n• ② 5개 층 창문 조망의 직접 원인은 단일 로비 개방.\n• ③ 5개 층 창문 조망은 리모델링 후 새로 생긴 가치.\n• ④ 경회루는 목구조 전체 보존을 명시.'
+        },
+        {
+            id: 9, cat: 'arch', catLabel: '③ 수특: 건축·르페브르 · 대화 실전문제',
+            q: '다음 <보기>를 유현준과 르페브르의 관점에서 이해한 것으로 적절하지 않은 것은?',
+            passage: '<보기>\n시는 오래된 시장의 외벽을 보존하고 내부를 문화 시설로 바꾸었다. 건축가는 시장의 과거 모습을 기억하도록 옛 창문을 남겼다. 주민 일부는 창을 보며 부모와 장을 보던 날을 떠올렸다. 한편 운영 기관은 중앙 홀을 유료 행사에만 쓰도록 정했다. 주민들은 이에 이의를 제기하고 운영 협의에 참여했고, 그 결과 주말에는 주민들이 직접 여는 장터로 사용할 수 있게 되었다.',
+            options: [
+                '① 유현준은 건물을 부분으로 나누어 보존할 대상을 선택했다는 점에서 허스트 타워와 공통점을 찾을 수 있겠군.',
+                '② 르페브르의 관점에서 주민이 창문을 보며 가족과의 기억을 떠올린 경험은 체험된 공간과 연결할 수 있겠군.',
+                '③ 주민이 창문을 통해 과거를 기억했으므로, 그 경험 자체가 시장을 기억하게 하려던 건축가의 기획을 벗어난 탈영토화에 해당하겠군.',
+                '④ 중앙 홀을 유료 행사에 한정한 운영 방침에는 제도를 통해 공간의 사용 질서를 정하는 개념화된 공간의 성격이 드러나는군.',
+                '⑤ 주민이 협의에 참여해 홀의 기존 사용 방식을 바꾼 일은 시민이 공간 재구성의 주체가 되는 사례로 해석할 수 있겠군.'
+            ],
+            ans: 2,
+            exp: '정답: ③\n• 주민이 옛 창문을 보며 추억을 떠올린 것은 \'체험된 공간\'에 해당하지만, 시장을 기억하게 하려던 건축가의 기획과 일치하는 중첩이지 기획을 벗어난 탈영토화가 아닙니다.'
+        },
+        {
+            id: 10, cat: 'arch', catLabel: '③ 수특: 건축·르페브르 · 수특 6번 연계',
+            q: '[보충 자료] 수특 (가) \'건축 구조와 재료\' 및 (나) \'르페브르 공간론\'을 학교 자료집과 연결한 설명으로 적절하지 않은 것은?',
+            options: [
+                '① 건물의 내력은 외부 하중에 대응해 구조물 내부에 생기는 반작용력이므로, 건물이 처음부터 지니고 있는 일정한 최대 능력치로 보아서는 안 된다.',
+                '② 아치 구조는 곡선을 따라 하중을 압축력으로 전달하므로 압축 강도가 큰 콘크리트나 석재 등이 적합하다.',
+                '③ 밀워키 아트 뮤지엄(트러스)과 허스트 타워(다이아그리드)는 구조 명칭은 다르지만, 힘을 견디는 구조 자체가 건물의 조형미를 만든 사례이다.',
+                '④ 헤이다르 알리예프 센터는 국가 정체성을 확립하려는 정치적 기획과 이용자의 경험이 충돌하는 모순 공간의 대표적 사례이다.',
+                '⑤ 독일 국회의사당은 포스터가 시민에게 전망대를 개방하도록 설계한 공간이지만, 그것만으로 시민이 직접 공간 질서를 변형한 탈영토화의 근거까지 도출되지는 않는다.'
+            ],
+            ans: 3,
+            exp: '정답: ④\n• 헤이다르 알리예프 센터는 정치적 기획과 이용자의 의미 내면화가 충돌하지 않고 같은 방향으로 이어지는 사례입니다.'
+        },
+        {
+            id: 11, cat: 'arch', catLabel: '③ 수특: 건축·르페브르 · 수특 2·3번 연계',
+            q: '[보충 자료] 수특 (가) \'건축 구조와 재료\'에 대한 이해로 가장 적절한 것은?',
+            options: [
+                '① 건물 내부에 사람이나 가구 같은 활하중이 전혀 작용하지 않는 빈 건물이라면, 기둥에 과도한 압축이 생겨 좌굴이 일어날 가능성은 없다.',
+                '② 철근 콘크리트 구조는 콘크리트의 낮은 압축 강도를 철근의 높은 압축 강도로 보완하여 균열 발생을 완전히 방지하는 구조이다.',
+                '③ 유리를 외벽 재료로 사용하면 실제 건물의 물리적 바닥 면적이 넓어지는 효과가 나타난다.',
+                '④ 같은 크기의 축방향 힘을 받는 구조 부재라면 단면적이 작을수록 단위 면적당 작용하는 평균 응력은 커진다.',
+                '⑤ 외부에서 횡압력이 작용하는 부재 내부에는 오직 압축력만 발생하며 인장력이나 전단력은 발생하지 않는다.'
+            ],
+            ans: 3,
+            exp: '정답: ④\n• ① 정하중만으로도 과도한 압축 시 좌굴 발생 가능.\n• ② 콘크리트의 낮은 인장 강도를 철근이 보완해 균열 가능성을 줄이는 것.\n• ③ 유리의 확장감은 시각적 효과.\n• ⑤ 외부 힘의 방향만으로 내부 내력을 압축력 하나로 단정 불가.'
+        },
+        {
+            id: 12, cat: 'climate', catLabel: '④ 기후로 보는 한국사 · 대화 실전문제',
+            q: '다음 <보기>를 박정재의 「기후로 보는 한국사」와 연결해 나눈 대화로 적절하지 않은 것은?',
+            passage: '<보기>\n한 연구팀은 성층권에 입자를 주입하면 지구 평균기온의 상승을 억제할 수 있다는 모의실험 결과를 발표했다. 그러나 지역별 강수량은 모형에 따라 전망이 달랐다. 한 지역 대표는 "평균기온이 낮아진다면 시작하고, 우리 지역에 가뭄이 오면 그때 중단하면 된다"고 말했다.',
+            options: [
+                '① 연구팀은 평균기온 상승을 억제할 가능성을 제시했으므로, 냉각 효과를 인정하는 글쓴이의 설명과 이 점에서 일치하는군.',
+                '② 같은 한반도에서 두 화산 폭발 뒤 강수 변화의 방향이 달랐으므로, 평균기온 전망만으로 해당 지역의 가뭄 여부를 판단하기는 어렵겠군.',
+                '③ 지역 대표의 제안에는 시행 중 온실가스가 계속 축적될 경우 막을 걷은 뒤 기온이 빠르게 오를 수 있다는 문제가 빠져 있군.',
+                '④ 글쓴이는 1815년에 조선의 쌀 보유량이 줄고 이듬해 장마가 든 사실을 모두 탐보라 폭발의 결과로 해석하므로, 기술의 영향도 식량과 강수 지표를 함께 보아야 한다고 말하겠군.',
+                '⑤ 가뭄 피해를 입은 지역이 중단을 요구하더라도 다른 지역이 같은 판단을 내린다는 보장은 없으니, 시행과 중단을 누가 결정할지도 검토해야겠군.'
+            ],
+            ans: 3,
+            exp: '정답: ④ (최빈출 함정)\n• 1815년 조선의 쌀 보유량 감소는 탐보라 폭발 때문이 아니라 1년 전인 \'1814년 기근을 구제하기 위해 정부가 비축미를 방출했기 때문\'입니다.'
+        },
+        {
+            id: 13, cat: 'climate', catLabel: '④ 기후로 보는 한국사 · 자료집 13~16쪽',
+            q: '1809년 화산 폭발과 1811년 홍경래의 난에 대한 글쓴이의 설명으로 적절하지 않은 것은?',
+            options: [
+                '① 홍경래 격문에 나오는 \'하늘이 재앙을 내린다\'는 표현은 봉기 주도층이 세도정치를 비판하기 위해 내세운 명분이지, 화산 활동에 따른 기후 변화 분석이 아니다.',
+                '② 평안도 출신의 중앙 정계 진출은 어려웠지만, 대청 무역 상인의 부를 갈취할 수 있었기 때문에 평안감사라는 관직의 인기는 높았다.',
+                '③ 1809년 화산 폭발 이후 대기 중 황산염 농도가 가장 높았던 해는 1810년이며, 황산염 입자는 대기에 최대 2~3년간 머무를 수 있다.',
+                '④ 1810년 이후 수십 년간 쌀 전세 수입이 대체로 10만 석을 넘지 못한 것은 황산염 입자가 수십 년 내내 대기에 머물렀음을 보여 주는 직접 증거이다.',
+                '⑤ 필자는 기존 정치적 설명을 완전히 폐기하고 화산을 봉기의 유일한 원인으로 확정한 것이 아니라, 정치 부패와 기근의 결합 과정을 규명하였다.'
+            ],
+            ans: 3,
+            exp: '정답: ④\n• 황산염 입자는 최대 2~3년 머무르며, 수십 년간 전세 수입이 10만 석을 넘지 못한 것은 경작지 면적이 회복되지 못했음을 보여 주는 \'임계점\'의 근거입니다.'
+        },
+        {
+            id: 14, cat: 'climate', catLabel: '④ 기후로 보는 한국사 · 자료집 16~18쪽',
+            q: '1809년 위치 미상 화산 폭발과 1815년 탐보라 화산 폭발을 비교한 내용으로 가장 적절한 것은?',
+            options: [
+                '① 1809년 화산은 정확한 위치를 알 수 없으므로 폭발의 흔적이나 기온 하강 효과를 추론할 수 없다.',
+                '② 두 화산 폭발 모두 한반도의 강수량을 급감시켜 극심한 가뭄과 기근을 유발했다는 공통점이 있다.',
+                '③ 필자는 두 화산 사례를 비교하여 화산의 위치와 폭발 규모에 따라 가뭄과 홍수 중 무엇이 발생할지 예측하는 과학적 기준을 완성하였다.',
+                '④ 탐보라 화산 폭발 이후 한반도는 장마와 홍수·전염병으로 농민의 삶이 여전히 힘들었으나, 식량 사정은 1809~1810년에 비해 다소 나아졌다.',
+                '⑤ 1816년 순조가 거행한 기청제는 가뭄을 해소하기 위해 비를 기원하는 제사였다.'
+            ],
+            ans: 3,
+            exp: '정답: ④\n• ① 그린란드·남극 빙하 흔적으로 추론.\n• ② 1809년은 가뭄, 1815년은 홍수.\n• ③ 예측 기준을 완성한 것이 아니라 예측의 어려움을 보여 줌.\n• ⑤ 기청제는 날이 맑기를 비는 제사.'
+        },
+        {
+            id: 15, cat: 'climate', catLabel: '④ 기후로 보는 한국사 · 자료집 18~20쪽',
+            q: '지구 공학 및 『프랑켄슈타인』에 대한 글쓴이의 관점으로 적절하지 않은 것은?',
+            options: [
+                '① 생태근대주의는 과학 기술로 환경 부담을 줄이려는 사고방식이지만, 필자는 기술로 모든 문제를 해결할 수 있다는 오만으로 확대되는 것을 경계한다.',
+                '② 메리 셸리는 1816년 장기간의 사회 불안을 목격한 뒤 모인 사람들에게 직접 괴담 쓰기를 제안하여 그날 소설을 완성했다.',
+                '③ 빅터 프랑켄슈타인은 생명 창조라는 기술적 목표에 성공했으나 자신이 만든 존재를 외면함으로써 파국을 초래했다.',
+                '④ 성층권 에어로졸 막을 유지하면 해양 산성화가 심화되고, 중단하면 축적된 온실가스 때문에 급격한 기온 상승이 일어나는 딜레마가 발생한다.',
+                '⑤ 필자는 지구 공학의 영구 금지가 아니라, 모든 대안을 시도해도 안 되고 파생될 부작용을 감당할 확신이 설 때 최후의 수단으로 고려해야 한다고 본다.'
+            ],
+            ans: 1,
+            exp: '정답: ②\n• 괴담 쓰기를 제안한 인물은 \'바이런\'이며, 메리 셸리는 그날 괴물 탄생을 구상한 뒤 2년 후에 출간했습니다.'
+        },
+        {
+            id: 16, cat: 'climate', catLabel: '④ 기후로 보는 한국사 · 자료집 14~15쪽',
+            q: '자료집 14~15쪽에 제시된 조선 시대 기록들의 역할에 대한 설명으로 적절하지 않은 것은?',
+            options: [
+                '① 1809년 광주 목사 송지렴의 상소는 남부 지역 기근의 참혹상과 다른 고을로 옮겨 가도 살길을 찾기 어려웠던 상황을 보여 준다.',
+                '② 1811년 비변사의 보고는 황해·평안·함경도에 진휼이 필요하다는 위기 상황이 중앙 정부에 보고되었음을 보여 준다.',
+                '③ 1811년 백경해의 구휼 요청이 묵살되고 관아가 환곡 상환을 재촉한 기록은 자연재해가 농민의 사회적 분노로 전환되는 중간 고리를 보여 준다.',
+                '④ 1811년 비변사 보고가 올라간 직후 중앙 정부가 평안도에 충분한 구휼미를 즉각 배분하여 빈농의 봉기 참여를 상당 부분 억제할 수 있었다.',
+                '⑤ 송지렴의 상소에서 노인들이 을병대기근보다 심하다고 말한 대목은 당대 사람들이 체감한 재난의 심각성을 전해 준다.'
+            ],
+            ans: 3,
+            exp: '정답: ④\n• 구휼 필요성이 보고되었다는 사실과 실제 구휼이 충분히 실행되었다는 사실은 다릅니다.'
+        },
+        {
+            id: 17, cat: 'science', catLabel: '⑤ 과학하는 마음 · 대화 실전문제',
+            q: '다음 <보기>를 장하석의 「과학하는 마음」을 바탕으로 이해한 대화 중 적절하지 않은 것은?',
+            passage: '<보기>\n한 연구진이 널리 쓰이는 대기 예측 모형을 이용해 관측 자료를 분석했다. 일부 지역에서 예측과 실제 관측이 여러 차례 어긋났다. 연구진은 관측 기구와 분석 방법을 점검하고 불일치가 나타나는 조건을 공개했다. 지방 정부는 정확한 원인이 밝혀지기 전이라도 현재 확보한 자료를 바탕으로 임시 대책을 마련하되, 결과에 따라 수정하겠다고 밝혔다.',
+            options: [
+                '① 기존 모형을 이용하는 동안에도 새로운 결과를 얻을 수 있다는 점에서, 연구진이 처음부터 과학혁명을 시도했다고 볼 필요는 없겠어.',
+                '② 예측과 관측의 반복된 불일치는 모형의 적용 범위를 재검토할 근거가 되지만, 그 사실만으로 기존 모형이 잘 작동하던 영역에서의 성과까지 모두 부정되지는 않겠어.',
+                '③ 지방 정부가 연구 결과를 더 기다리면서도 임시 대책을 마련한 것은, 과학에 참을성을 가져야 한다는 필자의 주장과 양립할 수 있겠어.',
+                '④ 연구진이 불일치 사실을 정직하게 공개하여 연구자로서의 신뢰를 지켰으므로, 연구진이 사용한 모형에 대한 신뢰 역시 이전 수준으로 유지해야겠어.',
+                '⑤ 시민들이 연구진에게 설명을 요구하면서도 현재의 전문적 판단을 정책 근거로 받아들이는 것은 잠정적 신뢰에 해당할 수 있겠어.'
+            ],
+            ans: 3,
+            exp: '정답: ④\n• 불일치를 공개한 태도는 연구진을 신뢰할 근거입니다. 반복된 예측 실패는 해당 지역에서 모형의 적용 범위를 다시 검토할 근거입니다. 공개 후 시민의 신뢰도가 실제로 어떻게 변했는지는 제시되지 않았습니다.'
+        },
+        {
+            id: 18, cat: 'science', catLabel: '⑤ 과학하는 마음 · 자료집 21~23쪽',
+            q: '자료집 21~23쪽의 \'보수와 진보\' 및 \'정상과학과 과학혁명\'에 대한 설명으로 가장 적절한 것은?',
+            options: [
+                '① 현존하는 좋은 것을 유지하는 보수와 나쁜 것을 개선하는 진보를 바르게 정의하면, 무엇을 먼저 개선할지에 대한 현실의 갈등도 모두 해소된다.',
+                '② 정상과학은 기존 패러다임의 틀을 따르므로 이미 알려진 사실만을 반복할 뿐 새로운 지식을 발견하지 못한다.',
+                '③ 장하석은 새 패러다임 등장 후에도 옛 이론이 살아남는다는 점을 근거로 쿤이 제시한 정상과학과 과학혁명의 구분 자체를 부정한다.',
+                '④ 양자화학의 정밀 계산이 먼저 이루어진 덕분에 원자의 실재가 불확실하던 시기의 유기화학 분자구조식이 비로소 확립될 수 있었다.',
+                '⑤ 현대 물리학에서도 우주선 궤도 계산에 고전역학을 활용하는 이유는 실용성뿐만 아니라 알맞은 적용 범위 내에서 불변의 진실을 담고 있기 때문이다.'
+            ],
+            ans: 4,
+            exp: '정답: ⑤\n• ① 우선순위 차이로 갈등 잔존.\n• ② 정상과학도 기존 틀 안에서 새 지식을 발견함.\n• ③ 옛 이론 완전 폐기라는 단순화만 수정.\n• ④ 옛 분자구조식이 보존되어 양자화학 계산의 전제가 됨.'
+        },
+        {
+            id: 19, cat: 'science', catLabel: '⑤ 과학하는 마음 · 자료집 23~24쪽',
+            q: '1803년 노르망디 운석 사건과 사회적 신뢰에 대한 이해로 적절하지 않은 것은?',
+            options: [
+                '① 비오는 낙하 현장을 직접 목격하지 못했으나, 떨어진 돌조각의 성분 분석과 각계각층 목격자의 진술 조사를 통해 운석의 실존을 입증했다.',
+                '② 비오의 연구 이후 동료 과학자들이 운석 연구를 시작한 것은 직접 경험하지 않은 조사 결과라도 사회적 신뢰를 통해 지식이 될 수 있음을 보여 준다.',
+                '③ 운석의 실존이 과학계에서 인정됨에 따라 운석 낙하를 신비로운 징조로 여기던 주민들의 기존 해석 역시 타당한 것으로 승인되었다.',
+                '④ 개인이 국제 우주정거장이나 남극을 모두 직접 확인할 수 없으므로 관습과 제도에 의존하지만, 누구를 믿을지 판단할 개인의 책임까지 사라지는 것은 아니다.',
+                '⑤ 율곡 이이의 말처럼 사회적 신뢰의 가장 근본적인 토대는 아무도 보지 않는 곳에서도 관측과 실험을 속이지 않는 개인의 정직성이다.'
+            ],
+            ans: 2,
+            exp: '정답: ③\n• 운석이 하늘에서 떨어졌다는 실존 사실이 입증된 것이지, 신비로운 징조라는 미신적 해석까지 승인된 것은 아닙니다.'
+        },
+        {
+            id: 20, cat: 'science', catLabel: '⑤ 과학하는 마음 · 자료집 24~27쪽',
+            q: '자료집 24~27쪽의 \'불확실성 시대의 과학과 민주사회\'에 대한 설명으로 적절하지 않은 것은?',
+            options: [
+                '① 갤브레이스의 비유를 통해 필자가 비판한 것은 전후 의학의 성공 자체가 아니라, 의학이 모든 병을 물리칠 것이라는 장밋빛 환상이다.',
+                '② \'민주화로 우리가 불확실성을 택했다\'는 말은 불완전한 과학지식을 선호한다는 뜻이 아니라, 강제 대신 설득과 합의를 거치는 과정을 선택했다는 뜻이다.',
+                '③ 터스키기 매독 연구 사례는 과거 의료·정부가 신뢰를 저버린 역사적 경험 때문에 과학의 혜택을 누리지 못하는 현상을 설명하며, 정부의 사과 이후 신뢰가 회복되었음을 보여 준다.',
+                '④ 일기예보 사례는 일반 시민뿐 아니라 해당 분야의 전문가조차 다른 전문가의 기구·관측·모형을 잠정적으로 신뢰해야 지식을 생산할 수 있음을 보여 준다.',
+                '⑤ 황우석 논문 조작 사태에서 보듯 과학에 대한 신뢰는 종교적 신앙과 달리 정직성 훼손이나 반증 증거 앞에서 언제든 철회될 수 있는 잠정적 신뢰이다.'
+            ],
+            ans: 2,
+            exp: '정답: ③\n• 본문 26쪽에서 정부가 뒤늦게 사과·보상했음에도 한 번 파괴된 신뢰는 쉽게 회복되지 않았다고 명시되어 있습니다.'
+        },
+        {
+            id: 21, cat: 'mix', catLabel: '복합 지문 (기후한국사 × 과학하는 마음)',
+            q: '[복합 지문] 박정재의 「기후로 보는 한국사」와 장하석의 「과학하는 마음」의 글쓴이가 공유하는 관점과 차이를 비교한 것으로 가장 적절한 것은?',
+            options: [
+                '① 두 필자 모두 과학지식의 불완전성과 불확실성을 인정하므로, 모든 의문이 완전히 해결될 때까지 현실의 대응 행동을 전면 보류해야 한다고 본다.',
+                '② 두 필자 모두 현대 과학 기술의 성취를 신뢰하므로, 기술적 실현 가능성이 입증된 해법은 부작용 우려가 있더라도 즉시 실행에 옮겨야 한다고 본다.',
+                '③ 장하석은 감염병 위기에서 모든 답이 나올 때까지 대처를 미룰 수 없다고 보는 반면, 박정재는 전 지구적이고 되돌리기 어려운 지구 공학의 실행에는 엄격한 신중함을 요구한다.',
+                '④ 박정재는 과학자의 사회적 책임을 강조하는 반면, 장하석은 과학자가 오직 연구의 객관성만 지키면 대중과의 신뢰 형성 노력은 불필요하다고 본다.',
+                '⑤ 두 필자 모두 정치적 판단과 과학적 탐구는 본질적으로 대립하므로 민주적 합의 과정을 배제하고 전문가에게 전권을 위임해야 한다고 주장한다.'
+            ],
+            ans: 2,
+            exp: '정답: ③\n• 두 필자 모두 과학의 불확실성을 인정하지만, 장하석은 방역처럼 당장 대처가 필요한 상황에서는 현재 최선의 근거로 행동·수정해야 한다고 보고, 박정재는 지구 공학처럼 전 지구적이고 불가역적인 개입은 부작용 극복 확신이 설 때 최후의 수단으로만 고려해야 한다고 봅니다.'
+        },
+        {
+            id: 22, cat: 'mix', catLabel: '복합 지문 (인문건축 × 과학하는 마음)',
+            q: '[복합 지문] 유현준의 「인문 건축 기행」과 장하석의 「과학하는 마음」에 나타난 \'과거 유산(전통·옛 이론)을 대하는 태도\'의 공통점으로 가장 적절한 것은?',
+            options: [
+                '① 과거의 전통과 옛 이론은 새로운 시대가 도래하면 효용을 다하므로, 완전히 폐기하고 백지상태에서 새 질서를 구축해야 한다.',
+                '② 과거의 모든 원형과 이론은 어떤 상황에서도 수정하거나 재해석하지 말고 창안 당시의 모습 그대로 절대 보존해야 한다.',
+                '③ 기존의 가치 있는 유산(입면·돔·옛 이론)을 존중하여 유지하면서도, 현대의 요구와 적용 범위에 맞게 재해석하고 개선하는 균형 잡힌 태도를 취한다.',
+                '④ 전문가 집단의 독점적 권위를 수호하기 위해 시민이나 비전문가의 접근과 비판적 평가를 원천적으로 차단해야 한다.',
+                '⑤ 경제적 실용성과 효율성을 극대화하기 위해서라면 역사적 맥락이나 기존 탐구의 원칙은 언제든 희생할 수 있다.'
+            ],
+            ans: 2,
+            exp: '정답: ③\n• 유현준의 \'전통 입면·돔 상징성 유지 + 현대적 공간 재해석\'과 장하석의 \'보수(유용한 옛 지식 보존)와 진보(새로운 지식 추구)의 조화\'는 과거의 가치를 존중하되 유연하게 발전시키는 태도를 공유합니다.'
+        },
+        {
+            "id": 23,
+            "cat": "fromm",
+            "catLabel": "무력감에 대하여 · 보충 연습",
+            "q": "수아는 친구들의 부탁을 매번 들어줬다. 이 사실만으로 프롬의 관점에서 어디까지 판단할 수 있는가?",
+            "options": [
+                "① 부탁을 수락한 행동은 확인되지만 자기 뜻을 억누른 경위는 더 알아야 한다.",
+                "② 부탁이 반복되었으므로 억압된 분노가 확인된다.",
+                "③ 친절과 분노는 양립할 수 없다.",
+                "④ 부탁을 들어준 횟수로 무력감의 강도를 알 수 있다.",
+                "⑤ 타인에게 도움이 되었으므로 가짜 활동성이다."
+            ],
+            "ans": 0,
+            "exp": "정답: ①\n수락 횟수는 동기를 보여 주지 않는다. 자기 의사를 포기하고 속으로 분노하면서 순응했다는 단서가 추가되어야 해당 해석의 근거가 생긴다."
+        },
+        {
+            "id": 24,
+            "cat": "arch",
+            "catLabel": "건축·수특 · 보충 연습",
+            "q": "수특 (가)와 (나)의 주된 전개 방식은?",
+            "options": [
+                "① 두 글 모두 한 건축물을 시대순으로 평가한다.",
+                "② (가)는 구조와 재료를 설명하고 (나)는 공간을 바라보는 특정 학자의 관점을 제시한다.",
+                "③ (가)는 건축사를 개관하고 (나)는 상반된 두 이론을 대등하게 소개한다.",
+                "④ 두 글 모두 도시의 공간 부족에 대한 해법을 제안한다.",
+                "⑤ (가)는 이용자 경험만, (나)는 물리적 하중만 다룬다."
+            ],
+            "ans": 1,
+            "exp": "정답: ②\n사례가 등장한다는 사실만으로 특정 건축물의 가치 평가가 글 전체의 목적이 되지는 않는다."
+        },
+        {
+            "id": 25,
+            "cat": "climate",
+            "catLabel": "기후로 보는 한국사 · 보충 연습",
+            "q": "1810년 전세 수입이 5만 5천여 석이었다. 자료와 본문을 함께 읽은 판단은?",
+            "options": [
+                "① 면세 조치도 세입에 영향을 주므로 이 수치만으로 총생산량을 정할 수 없다.",
+                "② 총생산량이 정확히 5만 5천여 석이었다.",
+                "③ 전년보다 정확히 5만 5천여 석 줄었다.",
+                "④ 그해 정부의 비축미가 모두 5만 5천여 석이었다.",
+                "⑤ 이듬해 세입이 회복됐음을 이 한 해의 수치로 알 수 있다."
+            ],
+            "ans": 0,
+            "exp": "정답: ①\n수치의 대상은 전세로 거둔 쌀이다. 생산량·비축량·전년 대비 감소량은 각각 다른 값이다."
+        },
+        {
+            "id": 26,
+            "cat": "science",
+            "catLabel": "과학하는 마음 · 보충 연습",
+            "q": "비오의 운석 조사에 이어 일기예보 사례까지 고려하면 얻을 수 있는 결론은?",
+            "options": [
+                "① 전문가가 되면 타인의 관측을 신뢰할 필요가 사라진다.",
+                "② 직접 목격한 사람만 과학지식을 얻을 수 있다.",
+                "③ 기상 예측과 운석 연구는 같은 모형을 쓴다.",
+                "④ 관측자가 정직하면 모형은 항상 정확하다.",
+                "⑤ 전문가도 모든 관측과 기구를 혼자 점검할 수 없어 신뢰가 필요하다."
+            ],
+            "ans": 4,
+            "exp": "정답: ⑤\n비오는 증언과 물증을 검토했다. 일기예보 사례는 전문가 자신도 지식 생산 과정에서 다른 사람과 기구에 의존한다는 점까지 보여 준다."
+        },
+        {
+            "id": 27,
+            "cat": "arch",
+            "catLabel": "건축·수특 · 보충 연습",
+            "q": "수특 (나)의 맥락에서 ‘공간에 의미를 부여한다’의 ‘부여한다’와 쓰임이 가장 가까운 것은?",
+            "options": [
+                "① 주민들이 옛 광장에 추모의 뜻을 담았다.",
+                "② 기둥이 지붕의 무게를 지탱했다.",
+                "③ 설계자가 재료비를 고려했다.",
+                "④ 두 보행로가 중앙에서 교차했다.",
+                "⑤ 설명은 관찰한 사실에 입각했다."
+            ],
+            "ans": 0,
+            "exp": "정답: ①\n공간에 어떤 뜻이나 가치를 붙이는 쓰임이다. 나머지는 각각 버팀, 고려, 교차, 근거로 삼음을 가리킨다."
+        }
+    ];
+
+    let activeQuizCat = 'all';
+    let currentQIndex = 0;
+    let quizUserAns = {};
+
+    function getFilteredQuiz() {
+        if (activeQuizCat === 'all') return QUIZ_LIST;
+        if (activeQuizCat === 'wrong') {
+            return QUIZ_LIST.filter(q => quizUserAns[q.id] !== undefined && quizUserAns[q.id] !== q.ans);
+        }
+        return QUIZ_LIST.filter(q => q.cat === activeQuizCat);
+    }
+
+    function setQuizFilter(cat) {
+        activeQuizCat = cat;
+        currentQIndex = 0;
+        document.querySelectorAll('.qfilter-btn[data-qcat]').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.qcat === cat);
+        });
+        renderQuizCard();
+    }
+
+    function stepQuiz(delta) {
+        currentQIndex += delta;
+        renderQuizCard();
+    }
+
+    function pickQuizOption(qId, optIndex) {
+        quizUserAns[qId] = optIndex;
+        renderQuizCard();
+    }
+
+    function resetQuiz() {
+        quizUserAns = {};
+        currentQIndex = 0;
+        renderQuizCard();
+    }
+
+    function renderQuizCard() {
+        let correctCount = 0;
+        let wrongCount = 0;
+        QUIZ_LIST.forEach(q => {
+            if (quizUserAns[q.id] !== undefined) {
+                if (quizUserAns[q.id] === q.ans) correctCount++;
+                else wrongCount++;
+            }
+        });
+
+        document.getElementById('statCorrect').textContent = correctCount;
+        document.getElementById('statWrong').textContent = wrongCount;
+        document.getElementById('wrongBadgeCount').textContent = wrongCount;
+
+        const list = getFilteredQuiz();
+        const container = document.getElementById('quizCardContainer');
+        const pageText = document.getElementById('quizPageText');
+        const prevBtn = document.getElementById('prevQBtn');
+        const nextBtn = document.getElementById('nextQBtn');
+
+        if (list.length === 0) {
+            container.innerHTML = `<div style="text-align:center; padding: 48px 0; color: var(--text-muted); font-weight: 700;">해당 조건에 맞는 문항이 없습니다.</div>`;
+            pageText.textContent = '0 / 0';
+            prevBtn.disabled = true;
+            nextBtn.disabled = true;
+            return;
+        }
+
+        if (currentQIndex >= list.length) currentQIndex = list.length - 1;
+        if (currentQIndex < 0) currentQIndex = 0;
+
+        const qObj = list[currentQIndex];
+        const chosen = quizUserAns[qObj.id];
+        const answered = chosen !== undefined;
+
+        pageText.textContent = `${currentQIndex + 1} / ${list.length}`;
+        prevBtn.disabled = currentQIndex === 0;
+        nextBtn.disabled = currentQIndex === list.length - 1;
+
+        const passageHtml = qObj.passage ? `<div class="quiz-passage">${qObj.passage}</div>` : '';
+        const optionsHtml = qObj.options.map((opt, idx) => {
+            let cls = 'quiz-opt-btn';
+            if (answered) {
+                if (idx === qObj.ans) cls += ' correct';
+                else if (idx === chosen) cls += ' wrong';
+                else cls += ' dimmed';
+            }
+            return `<button class="${cls}" onclick="pickQuizOption(${qObj.id}, ${idx})">${opt}</button>`;
+        }).join('');
+
+        let expHtml = '';
+        if (answered) {
+            const isRight = chosen === qObj.ans;
+            expHtml = `<div class="quiz-exp-box ${isRight ? 'is-correct' : 'is-wrong'}">${qObj.exp}</div>`;
+        }
+
+        container.innerHTML = `
+            <div class="quiz-meta-row">
+                <span class="quiz-num-badge">문항 ${qObj.id}</span>
+                <span class="quiz-cat-text">${qObj.catLabel}</span>
+            </div>
+            <div class="quiz-question">${qObj.q}</div>
+            ${passageHtml}
+            <div class="quiz-options">${optionsHtml}</div>
+            ${expHtml}
+        `;
+    }
+
+    // =========================================================================
+    // 4. 조건형 서답형 9문항 렌더링
+    // =========================================================================
+    const ESSAY_LIST = [
+        {
+            id: 1, title: '에리히 프롬 「무력감에 대하여」 (학습지 민서 사례 · 변형 조건)',
+            q: '학습지의 민서가 발표 준비에 많은 시간을 쓰고도 무력감에서 벗어나지 못한 이유를 \'시간에 대한 믿음\'과 \'가짜 활동성\'을 활용해 설명하고, 악순환을 끊을 행동 하나와 그 이유를 서술하시오.',
+            cond: '학교 학습지는 핵심 개념 두 가지 이상을 요구한다. 아래는 연습용 지정 조건이다. ① \'시간에 대한 믿음\'과 \'가짜 활동성\'을 민서의 구체적 행동과 연결할 것. ② 악순환을 끊을 구체적 행동과 그 이유를 쓸 것.',
+            ans: '민서는 다음 주가 되면 의욕이 생길 것이라고 기대하며 지금 내려야 할 결정을 미루는 \'시간에 대한 믿음\'을 보이고, 계획표를 짜거나 자료와 도구를 모으는 \'가짜 활동성\'으로 핵심 과제인 발표문 작성을 대신하여 무력감을 가리고 있다. 발표일이 다가오며 커진 불안을 다시 자신에게 능력이 없다는 증거로 받아들이므로, 오늘 발표의 첫 문장을 직접 써 보는 것이 좋다. 한 문장이라도 직접 쓰면 자신의 행동으로 과제의 상태를 실제로 바꿀 수 있음을 확인하여 무력감이 강화되는 고리를 끊을 수 있기 때문이다.'
+        },
+        {
+            id: 2, title: '유현준 「인문 건축 기행」 (독일 돔 vs 허스트 타워 창문)',
+            q: '독일 국회의사당의 돔과 허스트 타워의 창문을 중심으로, 포스터가 각각 무엇을 유지하고 어떤 새로운 의미(경험)를 만들었는지 대조하여 서술하시오.',
+            cond: '① 두 건물의 공통된 설계 원리를 밝힐 것. ② 독일 돔과 허스트 타워 창문에서 유지된 요소와 새로 만들어진 의미를 각각 대조할 것.',
+            ans: '두 건물 모두 과거의 건축 요소를 남기면서 그 쓰임과 의미를 바꾸었다. 독일 국회의사당에서는 최고 권력을 상징하던 돔의 전통적 형태와 상징성을 유지하면서, 시민이 유리 돔 위에서 아래층 국회 회의장을 내려다보게 하여 권력의 주체가 국민임을 드러냈다. 허스트 타워에서는 옛 석조 입면과 창문의 외관을 유지하면서 2~6층을 하나의 로비로 열어, 실내의 한 사람이 다섯 층의 창문을 한꺼번에 통해 도시 풍경을 바라보는 새로운 조망 경험을 만들었다.'
+        },
+        {
+            id: 3, title: '유현준 「인문 건축 기행」 × 수특 「르페브르 공간 이론」',
+            q: '유현준과 르페브르가 모두 \'공간의 민주성\'에 주목하면서도 강조하는 초점(주체)에 어떤 차이가 있는지, 독일 국회의사당 사례를 들어 서술하시오.',
+            cond: '① 유현준이 독일 국회의사당에서 읽어 낸 민주주의의 기준을 쓸 것. ② 르페브르가 강조하는 공간 민주화(탈영토화)의 주체와 과정을 대조할 것.',
+            ans: '유현준은 독일 국회의사당에서 과거 권력자만 누리던 높은 시점에 시민이 접근하여 아래층 의원을 내려다볼 수 있게 설계된 공간 배치를 통해 민주주의를 읽는다. 반면 르페브르는 시민을 위해 설계된 공간을 이용하는 데 그치지 않고, 시민이 일상적 실천을 통해 제도적으로 정해진 공간의 쓰임과 질서를 직접 재구성하는 공간 구성의 주체가 되는 과정을 강조한다.'
+        },
+        {
+            id: 4, title: '박정재 「기후로 보는 한국사」 (1809년 기근과 임계점)',
+            q: '1809년에 시작된 기근이 단순한 일시적 흉년이 아니라 조선의 조세 규모 자체를 바꾼 \'임계점\'이었다고 필자가 판단하는 핵심 근거를 그림 8-2의 자료와 연결하여 서술하시오.',
+            cond: '① 1810년 급감 수치뿐 아니라 기근이 물러난 이후의 경작지 회복 여부를 쓸 것. ② 1862년까지의 장기 전세 수입 추세를 포함할 것.',
+            ans: '1810년 쌀 전세 수입이 5만 5천여 석으로 급감했을 뿐만 아니라, 기근이 물러나고 상황이 호전된 후에도 경작지 면적이 이전 수준으로 회복되지 않아 1862년까지 두 해를 제외하면 전세 수입이 매해 10만 석을 넘지 못했으므로, 필자는 이 기근이 조선의 조세 규모 자체를 바꾼 임계점이었다고 본다.'
+        },
+        {
+            id: 5, title: '박정재 「기후로 보는 한국사」 (두 화산과 지구 공학 조건)',
+            q: '1809년과 1815년의 두 화산 폭발 사례를 근거로, 필자가 성층권 에어로졸 주입(지구 공학)의 실행을 경계하는 이유와 실행을 검토하기 위한 조건을 서술하시오.',
+            cond: '① 두 화산의 공통 냉각 효과와 한반도 강수 결과 차이(가뭄 vs 홍수)를 쓸 것. ② 지구 공학 실행 전 검토 조건(강수 피해, 중단 시 위험, 결정권과 책임)을 포함할 것.',
+            ans: '1809년과 1815년의 두 화산 폭발은 모두 기온을 낮추는 냉각 효과를 냈지만, 같은 한반도에서 한 번은 극심한 가뭄으로, 다른 한 번은 장마와 홍수로 이어졌다. 따라서 지구 평균기온을 낮출 수 있다는 가능성만으로 실행을 결정할 수 없으며, 지역별 강수 피해와 시행 중단 시 급격한 기온 상승 위험을 검토하고 피해에 대한 결정권과 사후 책임을 논의한 뒤 최후의 수단으로만 고려해야 한다.'
+        },
+        {
+            id: 6, title: '박정재 「기후로 보는 한국사」 (빅터 프랑켄슈타인의 조언)',
+            q: '빅터 프랑켄슈타인이 성층권 에어로졸 주입을 추진하려는 현대 과학자에게 전하는 조언을, 자신의 실험 경험과 1809·1815년 화산 사례를 연결하여 서술하시오.',
+            cond: '① 빅터가 기술적 성공 이후 사후 책임을 방기한 반성을 담을 것. ② 1809·1815년 화산의 상반된 강수 결과와 책임·중단 위험 검토를 연결할 것.',
+            ans: '나는 생명을 창조하는 기술적 목표에는 성공했지만, 내가 만든 존재가 겪을 일과 그로 인해 다른 사람들이 입을 피해를 돌보지 않아 파국을 맞았다. 1809년과 1815년의 화산 폭발도 한반도의 기온을 낮췄지만 한 번은 가뭄, 다른 한 번은 홍수로 이어졌다. 지구 평균기온을 낮출 수 있다는 기술적 결과만 보고 실행하지 말고, 특정 지역에 피해가 집중될 때 누가 책임질지, 시행을 중단할 때 생길 위험까지 감당할 수 있을지 먼저 검토하기 바란다.'
+        },
+        {
+            id: 7, title: '장하석 「과학하는 마음」 (두 방향의 겸허함)',
+            q: '19세기 말 물리학자들이 배운 \'두 방향의 겸허함\'이 무엇인지 각각 밝히고, 이것이 새로운 이론과 옛 이론을 대하는 태도에 어떻게 연결되는지 서술하시오.',
+            cond: '① 현재 지식의 완성 단정 경계(새 발견 수용)를 쓸 것. ② 최신 이론 만능 단정 경계(유용한 옛 지식 보존)를 쓸 것.',
+            ans: '첫째, 현재의 지식으로 중요한 발견이 거의 끝났다고 단정하지 않는 겸허함은 기존의 틀을 깨는 새로운 발견과 이론을 열어 놓고 받아들이게 한다. 둘째, 최신 이론만으로 모든 문제를 다 해결할 수 있다고 단정하지 않는 겸허함은 고전역학처럼 알맞은 적용 범위 내에서 여전히 유용하고 진실을 담은 옛 지식을 버리지 않고 보존하게 한다.'
+        },
+        {
+            id: 8, title: '장하석 「과학하는 마음」 (잠정적 신뢰와 쌍방의 태도)',
+            q: '과학지식의 불확실성을 인정하면서도 전문가를 신뢰할 수 있는 이유를 쓰고, 그러한 잠정적 신뢰를 유지하기 위해 시민과 과학자에게 필요한 태도를 각각 서술하시오.',
+            cond: '① 개인이 직접 검증할 수 없는 한계(신뢰 이유)를 쓸 것. ② 시민의 태도(비판적 수용·재평가)와 과학자의 태도(권위 강요 금지·정직과 성과)를 각각 서술할 것.',
+            ans: '개인은 모든 관측과 연구를 처음부터 직접 검증할 수 없으므로, 전문가가 완벽하지 않더라도 현재 확보된 근거에 기초한 전문적 판단을 따를 이유가 있다. 이러한 잠정적 신뢰를 유지하기 위해 시민은 전문적 판단을 맹신하지 않고 비판적으로 받아들이며 새로운 증거가 나오면 재평가해야 하고, 과학자는 직위나 권위를 앞세워 복종을 요구하기보다 정직한 연구 방법과 지속적인 성과로 신뢰를 얻어야 한다.'
+        },
+        {
+            "id": 9,
+            "title": "「기후로 보는 한국사」 × 「과학하는 마음」",
+            "q": "불확실성을 인정하는 두 필자가 서로 다른 행동을 권하는 까닭을 설명하시오.",
+            "cond": "‘시행 중단’과 ‘대응 지연’을 각각 사용해 두 상황에서 위험이 생기는 시점을 비교할 것.",
+            "ans": "지구 공학은 한 번 시작하면 시행 중단 자체가 급격한 온도 상승을 일으킬 수 있어 실행 전 검토가 중요하다. 감염병은 확실한 답을 기다리는 동안 대응 지연으로 피해가 커질 수 있어 현재의 근거로 대처하고 새 증거에 따라 수정해야 한다."
+        }
+    ];
+
+    function renderEssays() {
+        const container = document.getElementById('essayContainer');
+        container.innerHTML = ESSAY_LIST.map(item => `
+            <div class="essay-card">
+                <div style="font-size:0.8rem; font-weight:800; color:var(--accent-blue); margin-bottom:6px;">서답형 ${item.id} · ${item.title}</div>
+                <div style="font-size:0.98rem; font-weight:800; color:var(--text-main);">${item.q}</div>
+                <div class="essay-cond"><strong>[작성 조건]</strong> ${item.cond}</div>
+                <textarea class="essay-input" placeholder="조건 키워드를 포함하여 직접 답안을 작성해 보세요..."></textarea>
+                <button class="qnav-btn primary" style="padding:7px 14px; font-size:0.82rem;" onclick="document.getElementById('essayAns${item.id}').classList.toggle('open')">모범 답안 및 채점 기준 보기</button>
+                <div id="essayAns${item.id}" class="essay-ans-box">
+                    <div style="font-size:0.76rem; font-weight:800; color:var(--text-muted); margin-bottom:4px;">[모범 답안 예시]</div>
+                    <div style="color:var(--text-main); font-weight:600;">${item.ans}</div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // =========================================================================
+    // 5. 직전 5분 체크리스트 15항목 렌더링
+    // =========================================================================
+    const CHECK_LIST = [
+        { title: '1. 호주 국회의사당 vs 독일 국회의사당', desc: '호주는 잔디 지붕 위를 시민이 산책(시초), 독일은 유리 돔에서 시내 전망 + 아래 회의장 감시. 호주에 유리 돔이나 내부 감시 설명은 없음.' },
+        { title: '2. 독일 돔의 거울 구조물 vs 루버', desc: '가운데 추 모양 거울 구조물은 햇빛을 아래 회의장으로 반사, 태양 따라 회전하는 루버는 직사광선 차단 및 난반사 유도.' },
+        { title: '3. 정부세종청사의 구상 vs 현실', desc: '호주처럼 지붕 산책을 구상했으나 보안상 극히 일부만 개방. 처음부터 막도록 설계한 것도, 전면 개방한 것도 아님.' },
+        { title: '4. 허스트 타워의 로비 홀 vs 천창', desc: '5개 층 옛 창문을 한눈에 통해 도시를 보게 된 원인은 2~6층 단일 로비 개방. 천창은 자연광 유입과 옛 입면 독립성 부각 역할.' },
+        { title: '5. 유현준의 민주 공간 vs 르페브르의 탈영토화', desc: '독일 의사당은 포스터가 시민을 위해 설계한 공간이지, 시민이 일상 실천으로 기존 공간 질서를 직접 바꾼 탈영토화까지는 아님.' },
+        { title: '6. 수특 헤이다르 알리예프 센터 (6번 ③ 함정)', desc: '국가 정체성 확립 기획과 이용자 경험이 충돌하지 않고 일치·내면화됨. 계획과 사용 불일치를 모두 모순 공간이라 하지 않음.' },
+        { title: '7. 프롬의 마법적 제스처 vs 분주함(가짜 활동성)', desc: '마법적 제스처는 인과 없는 행동(3~30 세기)에 해결 효력을 부여하는 것. 분주함은 핵심 과제(집필)를 지속적으로 대신하는 활동(책 대출·계획표).' },
+        { title: '8. 프롬의 영향 종류(방식) vs 강도', desc: '영향의 종류는 무력감의 의식 여부, 영향의 강도는 무력감 자체의 강도. 희미하게 자각해도 영향은 매우 강할 수 있음.' },
+        { title: '9. 프롬의 분노 → 불안 논리 방향', desc: '분노의 결과는 항상 불안(○)이지만, 무력감에서 곧장 불안이 생기는 경로도 있으므로 모든 불안은 분노에서 온다(×).' },
+        { title: '10. 1809년 vs 1815년 화산의 한반도 강수 결과', desc: '둘 다 냉각 효과를 냈으나 한반도에서는 1809년(극심한 가뭄)과 1815년(장마·홍수)으로 정반대 결과가 나타남.' },
+        { title: '11. 1815년 쌀 보유량 감소의 진짜 원인', desc: '1815년 탐보라 폭발 때문이 아니라, 1년 전인 1814년 기근을 구제하기 위해 정부가 비축미를 방출한 결과.' },
+        { title: '12. 1809년 기근이 임계점인 핵심 근거', desc: '1810년 전세 수입이 5만 5천여 석까지 줄었고, 기근 종료 후에도 경작지 미회복으로 1862년까지 두 해를 제외하면 매해 10만 석을 넘지 못함.' },
+        { title: '13. 지구 공학 중단 시 위험 (불가역성)', desc: '에어로졸 입자가 영구히 남아서가 아니라, 막을 유지하는 동안 누적된 온실가스 때문에 막을 걷는 순간 급격한 온도 상승이 닥침.' },
+        { title: '14. 장하석의 적용 범위 내 진실 vs 영원한 진리 없음', desc: '새 이론이 나와도 옛 이론이 적용 범위 내에서는 진실을 담고 있어 폐기하지 않지만(23쪽), 새 증거·부정행위 앞에서는 언제든 재평가·철회됨(27쪽).' },
+        { title: '15. 연구자 신뢰와 이론(모형) 신뢰의 분리', desc: '불일치 공개는 연구진을 신뢰할 근거. 반복된 예측 실패는 해당 지역에서 모형의 적용 범위를 재검토할 근거.' }
+    ];
+
+    let checkDoneMap = {};
+
+    function toggleCheck(idx) {
+        checkDoneMap[idx] = !checkDoneMap[idx];
+        renderChecks();
+    }
+
+    function renderChecks() {
+        const container = document.getElementById('checkContainer');
+        container.innerHTML = CHECK_LIST.map((item, idx) => {
+            const done = !!checkDoneMap[idx];
+            return `
+                <div class="check-item ${done ? 'done' : ''}" onclick="toggleCheck(${idx})">
+                    <input type="checkbox" class="check-box" ${done ? 'checked' : ''} onclick="event.stopPropagation(); toggleCheck(${idx});">
+                    <div>
+                        <div class="check-title">${item.title}</div>
+                        <div class="check-desc">${item.desc}</div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        const cnt = Object.values(checkDoneMap).filter(Boolean).length;
+        document.getElementById('checkProgressBadge').textContent = `점검 완료 ${cnt} / ${CHECK_LIST.length}`;
+    }
+
+    // 초기화 실행
+    window.addEventListener('DOMContentLoaded', () => {
+        renderQuizCard();
+        renderEssays();
+        renderChecks();
+    });
+</script>
+</body>
+</html>
